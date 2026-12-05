@@ -1,0 +1,28 @@
+{
+  "name": "PayCheck Guardian",
+  "short_name": "PayCheck",
+  "description": "Check any UPI QR code or payment link before you enter your UPI PIN.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#124734",
+  "background_color": "#F7F5F0",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

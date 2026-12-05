@@ -1,0 +1,180 @@
+export const en = {
+  appName: 'PayCheck Guardian',
+  appTagline: 'Check any QR photo or payment link before you enter your UPI PIN.',
+  companionNotice:
+    'Helpful guide only: this app cannot stop a payment inside Google Pay, PhonePe, Paytm, or BHIM.',
+
+  // Language setup & settings
+  onboardingTitle: 'Pick Your Language',
+  onboardingSubtitle:
+    'Warnings are always shown in English, plus the language you pick here.',
+  englishAlwaysOnBadge: 'English is always on',
+  selectSecondLanguageLabel: 'Choose one more language',
+  continueButton: 'Continue',
+  settingsTitle: 'Change Language & Settings',
+  settingsLanguageSection: 'Language for warnings',
+  settingsLanguageHelp:
+    'English always stays on. You can change your second language here.',
+  settingsTrustedContactSection: 'Trusted person (Optional)',
+  settingsTrustedContactHelp:
+    'Save the name and number of someone you trust on this phone.',
+  trustedContactNameLabel: 'Name',
+  trustedContactNamePlaceholder: 'Example: Son / Daughter / Friend',
+  trustedContactPhoneLabel: 'Phone number',
+  trustedContactPhonePlaceholder: 'Example: 9876543210',
+  saveSettingsButton: 'Save',
+  settingsSavedMessage: 'Saved on this phone.',
+  resetSetupButton: 'Start setup again',
+  backButton: 'Back to check another',
+  backGenericButton: 'Back',
+  openSettingsLabel: 'Change language',
+
+  // Simplified Home screen (Steps 1 & 2 on one screen)
+  homeHeroTitle: 'Not sure about a payment?',
+  homeHeroBody: "Let's check it together.",
+  stepOneLabel: '1. Choose QR photo or paste payment link',
+  actionUploadQrTitle: 'Choose QR photo',
+  actionPasteLinkTitle: 'Paste payment link',
+  contextInputLabel: '2. What did they tell you? (Optional)',
+  contextInputPlaceholder: 'For example: "Scan this to get your refund"',
+  analyzeButton: 'Check now',
+  pasteLinkLabel: 'Paste the payment link here',
+  pasteLinkPlaceholder: 'Paste the link from WhatsApp or SMS',
+  qrSelectedFile: 'Photo chosen: {fileName}',
+  qrDecoding: 'Reading the QR photo...',
+  qrDecodedPreviewLabel: 'QR photo ready. Tap "Check now" below.',
+  clearInputButton: 'Clear',
+
+  // QR decode errors
+  qrErrorNoCodeTitle: 'We could not see a QR code in this photo.',
+  qrErrorNoCodeBody:
+    'Please pick a clearer photo or crop closer to the square QR code.',
+  qrErrorUnreadableTitle: 'We could not open this photo.',
+  qrErrorUnreadableBody:
+    'Please choose another photo from your phone.',
+
+  // Verdicts (NEVER use "SAFE")
+  verdictStopTitle: 'STOP! Do not enter your UPI PIN.',
+  verdictStopSummary:
+    'This looks like a scam.',
+  verdictCautionTitle: 'BE CAREFUL — Check before paying.',
+  verdictCautionSummary:
+    'Something looks unusual here.',
+  verdictNoFlagsTitle: 'NO RED FLAGS FOUND',
+  verdictNoFlagsSummary:
+    'No scam signs were spotted, but still check who you are paying.',
+
+  // Payment direction & UPI PIN explanations
+  directionPayWithAmount:
+    'This sends ₹{amount} from your bank to {payee}. It will NOT send money to you.',
+  directionPayNoAmount:
+    'This sends money from your bank to {payee}. It will NOT send money to you.',
+  directionMandate:
+    'This lets money leave your bank again and again automatically. Do not enter your PIN unless you want repeat payments.',
+  directionNonUpiUrl:
+    'This QR opens a website, not a UPI payment. Fake websites can steal your OTP or card details.',
+  directionNotPayment:
+    'This is not a UPI payment link.',
+  pinGoldenRuleTitle: 'Important UPI PIN rule',
+  pinGoldenRuleBody:
+    'To get money, you NEVER scan a QR or enter your UPI PIN.',
+
+  // Result labels + Progressive Disclosure + Audio
+  questionWhatIsHappening: 'What this does',
+  questionWhyConcerned: 'Why we warned you',
+  questionWhatToDo: 'What to do',
+  listenWarningButton: 'Listen to this warning',
+  stopListeningButton: 'Stop listening',
+  speechNotSupportedNote:
+    'Voice reading is not available in this browser. Please read the warning on screen.',
+  speechEnglishOnlyNote:
+    'Regional voice is not installed on this device, so the warning was read in English.',
+  seePaymentDetailsButton: 'See payment details',
+  hidePaymentDetailsButton: 'Hide payment details',
+  fieldPayeeName: 'Recipient name',
+  fieldPayeeUpiId: 'UPI ID',
+  fieldAmount: 'Amount',
+  fieldCurrency: 'Currency',
+  fieldNote: 'Transaction note',
+  fieldRawPayload: 'What the QR or link actually contains',
+  fieldAnalysisLimitations: 'Limitations of this check',
+  analysisLimitationsBody:
+    'PayCheck Guardian only reads what is written inside the QR or link. It cannot check who really owns the UPI ID, and it cannot block or cancel payments inside your UPI app. If you already paid a scammer, call 1930 right away.',
+  fieldNotProvided: 'Not given',
+  fieldAmountOpen: 'Not fixed (you type the amount yourself)',
+
+  // Rule findings (plain, everyday wording)
+  ruleReceivePretextTitle: 'They said you will get money, but this pays them.',
+  ruleReceivePretextDetail:
+    'The message talks about receiving a refund, prize, or money, while this QR or link takes money OUT of your bank.',
+  ruleRefundNoteTitle: 'It says "Refund" or "Prize" on a payment request.',
+  ruleRefundNoteDetail:
+    'Scammers write "refund", "cashback", or "prize" to trick people into typing their PIN and losing money.',
+  ruleUrgencyContextTitle: 'They are rushing you or pretending to be official.',
+  ruleUrgencyContextDetail:
+    'The message pushes you to pay right away or claims to be bank staff, customer care, or police.',
+  ruleBillKycPretextTitle: 'Fake power bill, SIM, or bank KYC threat.',
+  ruleBillKycPretextDetail:
+    'Scammers threaten to cut power or block your SIM or bank so you pay in a hurry. Real companies do not ask for urgent personal UPI payments.',
+  ruleSuspiciousPayeeTitle: 'The name uses words like "Refund" or "Support".',
+  ruleSuspiciousPayeeDetail:
+    'Anyone can type "Refund", "Helpdesk", or "Customer Care" as their name. That does not mean they are genuine.',
+  ruleHighAmountTitle: 'A big amount (₹{amount}) is requested.',
+  ruleHighAmountDetail:
+    'Call the person or shop directly before sending ₹{amount}.',
+  ruleNonUpiLinkTitle: 'This QR opens an unknown website.',
+  ruleNonUpiLinkDetail:
+    'This QR goes to a website ({url}) instead of a normal payment. Unknown websites can steal your OTP or card details.',
+  rulePlainTextTitle: 'This is not a normal payment link.',
+  rulePlainTextDetail:
+    'This text is not a standard UPI payment link. Check carefully before doing anything.',
+  ruleMandateTitle: 'This asks for automatic repeat payments.',
+  ruleMandateDetail:
+    'If you approve this, money can be taken from your account automatically later without asking your PIN again.',
+  ruleMissingPayeeTitle: 'The recipient UPI ID is missing or broken.',
+  ruleMissingPayeeDetail:
+    'This link does not have a valid UPI ID. Do not trust incomplete payment links.',
+  ruleInvalidAmountCurrencyTitle: 'The amount or currency looks unusual.',
+  ruleInvalidAmountCurrencyDetail:
+    'The amount or currency written inside this link looks strange.',
+  ruleMerchantCodeInfoTitle: 'Looks like a shop QR, but still check the name.',
+  ruleMerchantCodeInfoDetail:
+    'This includes a shop code ({mc}), which shops often use, but always confirm the shop name with the shopkeeper before paying.',
+  ruleUnverifiedInfoTitle: 'No bank checked this name.',
+  ruleUnverifiedInfoDetail:
+    'Anyone can write any recipient name inside a QR code or link.',
+
+  // Recommended actions
+  nextActionStop:
+    'Close your payment app right now. Call a family member you trust or the real company number.',
+  nextActionCaution:
+    'Call the person or shopkeeper to confirm the name and amount before paying.',
+  nextActionNoFlags:
+    'Check that the name and amount match the person or shop in front of you before typing your UPI PIN.',
+
+  // Bottom actions, WhatsApp & AI Context (reviewed static strings)
+  askTrustedContactButton: 'Ask a trusted person on WhatsApp',
+  askNamedTrustedContactButton: 'Ask {name} on WhatsApp',
+  askTrustedContactHelp:
+    'Opens WhatsApp with a summary so someone you trust can check it for you.',
+  aiContextCheckingNote: 'Checking what they told you...',
+  aiSectionTitle: 'Signs spotted in what they told you:',
+  aiTacticRefundPretext:
+    'The message promises a refund or cashback to get you to scan or pay.',
+  aiTacticImpersonation:
+    'The sender pretends to be bank staff, police, or customer support.',
+  aiTacticUrgency:
+    'The message pushes you to pay right away without checking.',
+  aiTacticRemoteAccess:
+    'The message mentions screen-sharing apps (like AnyDesk or TeamViewer), which scammers use to control phones.',
+  aiTacticQrReceiveMyth:
+    'The message claims you must scan a QR or enter your PIN to receive money, which is false.',
+  aiTacticFakeBillSupport:
+    'The message uses a fake overdue bill, SIM block, or KYC threat.',
+  checkAnotherButton: 'Check another payment',
+  cannotBlockDisclaimer:
+    'Remember: this app cannot stop a payment inside your UPI app. If you already paid a scammer, call 1930 right away.',
+} as const;
+
+export type TranslationKey = keyof typeof en;
+export type TranslationDictionary = Record<TranslationKey, string>;
