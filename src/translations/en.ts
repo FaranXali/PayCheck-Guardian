@@ -158,6 +158,21 @@ export const en = {
   nextActionNoFlags:
     'Check that the name and amount match the person or shop in front of you before typing your UPI PIN.',
 
+  // Shared content received screen (Web Share Target)
+  sharedTitle: 'Shared content received',
+  sharedPrivacyNotice:
+    'Only the message or photo you shared here is checked. Nothing is saved or sent until you tap Check now.',
+  sharedImageFoundQr: 'QR code read from shared photo ({fileName}).',
+  sharedTextEditLabel: 'Shared message or link (you can remove private details before checking)',
+  sharedTextEditPlaceholder: 'Review or edit the shared message before checking',
+  sharedUnsupportedFileTitle: 'This shared file is not supported.',
+  sharedUnsupportedFileBody:
+    'Please share a QR code photo, payment link, or message text instead ({fileName}).',
+  sharedEmptyTitle: 'Nothing was received to check.',
+  sharedEmptyBody:
+    'The shared message was empty or could not be read. You can go back and choose a QR photo or paste a link directly.',
+  sharedCancelButton: 'Cancel',
+
   // Bottom actions, WhatsApp & AI Context (reviewed static strings)
   askTrustedContactButton: 'Ask a trusted person on WhatsApp',
   askNamedTrustedContactButton: 'Ask {name} on WhatsApp',

@@ -5,6 +5,7 @@ import { buildSafetyAssessment } from './engine/verdictMerger';
 import { HomePage } from './pages/HomePage';
 import { OnboardingPage } from './pages/OnboardingPage';
 import { SettingsPage } from './pages/SettingsPage';
+import { SharedContentPage } from './pages/SharedContentPage';
 import { VerdictPage } from './pages/VerdictPage';
 import { analyzeContextWithAi } from './services/aiContextAnalyzer';
 import {
@@ -12,6 +13,10 @@ import {
   resetPreferences,
   savePreferences,
 } from './services/preferences';
+import {
+  consumeIncomingShare,
+  type IncomingShareContent,
+} from './services/shareTarget';
 import type { TranslationKey } from './translations';
 import type {
   AnalysisSessionInput,
@@ -20,16 +25,32 @@ import type {
   UserPreferences,
 } from './types/safety';
 
-type ScreenView = 'home' | 'verdict' | 'settings';
+type ScreenView = 'home' | 'shared' | 'verdict' | 'settings';
 
 export function App() {
   const [preferences, setPreferences] = useState<UserPreferences>(() => loadPreferences());
   const [view, setView] = useState<ScreenView>('home');
   const [previousView, setPreviousView] = useState<ScreenView>('home');
+  const [pendingShare, setPendingShare] = useState<IncomingShareContent | null>(null);
   const [assessment, setAssessment] = useState<SafetyAssessment<TranslationKey> | null>(null);
   const [aiChecking, setAiChecking] = useState(false);
   const [aiTacticKeys, setAiTacticKeys] = useState<TranslationKey[]>([]);
   const analysisRunIdRef = useRef(0);
+
+  useEffect(() => {
+    let active = true;
+    void consumeIncomingShare(
+      window.location.search,
+      window.location.pathname,
+    ).then((share) => {
+      if (!active || !share) return;
+      setPendingShare(share);
+      setView('shared');
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -42,7 +63,7 @@ export function App() {
       onboardingComplete: true,
     });
     setPreferences(updated);
-    setView('home');
+    setView(pendingShare ? 'shared' : 'home');
   };
 
   if (!preferences.onboardingComplete || !preferences.preferredLanguage) {
@@ -66,6 +87,7 @@ export function App() {
     const deterministic = analyzePaymentInput(input.rawPayload, input.contextMessage);
     setAssessment(deterministic);
     setAiTacticKeys([]);
+    setPendingShare(null);
     setView('verdict');
 
     if (input.contextMessage.trim().length > 0) {
@@ -106,6 +128,7 @@ export function App() {
     const cleared = resetPreferences();
     setPreferences(cleared);
     setAssessment(null);
+    setPendingShare(null);
     setAiTacticKeys([]);
     setAiChecking(false);
     setView('home');
@@ -123,6 +146,21 @@ export function App() {
     );
   }
 
+  if (view === 'shared' && pendingShare) {
+    return (
+      <SharedContentPage
+        shared={pendingShare}
+        secondaryLang={secondaryLang}
+        onAnalyze={handleAnalyze}
+        onCancel={() => {
+          setPendingShare(null);
+          setView('home');
+        }}
+        onOpenSettings={() => openSettingsFrom('shared')}
+      />
+    );
+  }
+
   if (view === 'verdict' && assessment) {
     return (
       <VerdictPage
@@ -135,6 +173,7 @@ export function App() {
         onCheckAnother={() => {
           analysisRunIdRef.current += 1;
           setAssessment(null);
+          setPendingShare(null);
           setAiTacticKeys([]);
           setAiChecking(false);
           setView('home');

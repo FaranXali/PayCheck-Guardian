@@ -150,6 +150,20 @@ export const hi: TranslationDictionary = {
   nextActionNoFlags:
     'UPI पिन डालने से पहले देख लें कि नाम और राशि आपके सामने मौजूद व्यक्ति या दुकान से मेल खाते हैं।',
 
+  sharedTitle: 'शेयर की गई सामग्री मिली',
+  sharedPrivacyNotice:
+    'केवल वही संदेश या फोटो जाँची जाएगी जिसे आपने यहाँ शेयर किया है। "अभी जाँचें" दबाने तक कुछ भी सेव या भेजा नहीं जाता।',
+  sharedImageFoundQr: 'शेयर की गई फोटो ({fileName}) से QR कोड पढ़ लिया गया।',
+  sharedTextEditLabel: 'शेयर किया गया संदेश या लिंक (जाँच से पहले निजी जानकारी हटा सकते हैं)',
+  sharedTextEditPlaceholder: 'जाँचने से पहले शेयर किया गया संदेश देखें या बदलें',
+  sharedUnsupportedFileTitle: 'यह शेयर की गई फ़ाइल समर्थित नहीं है।',
+  sharedUnsupportedFileBody:
+    'कृपया इसके बजाय QR कोड फोटो, पेमेंट लिंक या संदेश टेक्स्ट शेयर करें ({fileName})।',
+  sharedEmptyTitle: 'जाँचने के लिए कुछ नहीं मिला।',
+  sharedEmptyBody:
+    'शेयर किया गया संदेश खाली था या पढ़ा नहीं जा सका। आप वापस जाकर QR फोटो चुन सकते हैं या लिंक पेस्ट कर सकते हैं।',
+  sharedCancelButton: 'रद्द करें',
+
   askTrustedContactButton: 'WhatsApp पर भरोसेमंद व्यक्ति से पूछें',
   askNamedTrustedContactButton: 'WhatsApp पर {name} से पूछें',
   askTrustedContactHelp:

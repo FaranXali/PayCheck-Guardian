@@ -150,6 +150,20 @@ export const kn: TranslationDictionary = {
   nextActionNoFlags:
     'UPI ಪಿನ್ ಹಾಕುವ ಮೊದಲು ನಿಮ್ಮ ಮುಂದಿರುವ ವ್ಯಕ್ತಿ ಅಥವಾ ಅಂಗಡಿಯ ಹೆಸರು ಮತ್ತು ಮೊತ್ತ ಸರಿಯಾಗಿದೆಯೇ ನೋಡಿ.',
 
+  sharedTitle: 'ಹಂಚಿಕೊಂಡ ಮಾಹಿತಿ ಸಿಕ್ಕಿದೆ',
+  sharedPrivacyNotice:
+    'ನೀವು ಇಲ್ಲಿ ಹಂಚಿಕೊಂಡ ಸಂದೇಶ ಅಥವಾ ಫೋಟೋವನ್ನು ಮಾತ್ರ ಪರಿಶೀಲಿಸಲಾಗುತ್ತದೆ. "ಈಗಲೇ ಪರೀಕ್ಷಿಸಿ" ಒತ್ತುವವರೆಗೆ ಏನನ್ನೂ ಉಳಿಸುವುದಿಲ್ಲ ಅಥವಾ ಕಳುಹಿಸುವುದಿಲ್ಲ.',
+  sharedImageFoundQr: 'ಹಂಚಿಕೊಂಡ ಫೋಟೋ ({fileName}) ನಿಂದ QR ಕೋಡ್ ಓದಲಾಗಿದೆ.',
+  sharedTextEditLabel: 'ಹಂಚಿಕೊಂಡ ಸಂದೇಶ ಅಥವಾ ಲಿಂಕ್ (ಪರೀಕ್ಷಿಸುವ ಮೊದಲು ಖಾಸಗಿ ಮಾಹಿತಿ ಅಳಿಸಬಹುದು)',
+  sharedTextEditPlaceholder: 'ಪರೀಕ್ಷಿಸುವ ಮೊದಲು ಹಂಚಿಕೊಂಡ ಸಂದೇಶವನ್ನು ನೋಡಿ ಅಥವಾ ಬದಲಾಯಿಸಿ',
+  sharedUnsupportedFileTitle: 'ಈ ಹಂಚಿಕೊಂಡ ಫೈಲ್‌ಗೆ ಬೆಂಬಲವಿಲ್ಲ.',
+  sharedUnsupportedFileBody:
+    'ದಯವಿಟ್ಟು ಇದರ ಬದಲು QR ಕೋಡ್ ಫೋಟೋ, ಪಾವತಿ ಲಿಂಕ್ ಅಥವಾ ಸಂದೇಶ ಪಠ್ಯವನ್ನು ಹಂಚಿಕೊಳ್ಳಿ ({fileName}).',
+  sharedEmptyTitle: 'ಪರಿಶೀಲಿಸಲು ಏನೂ ಸಿಗಲಿಲ್ಲ.',
+  sharedEmptyBody:
+    'ಹಂಚಿಕೊಂಡ ಸಂದೇಶ ಖಾಲಿಯಾಗಿತ್ತು ಅಥವಾ ಓದಲು ಆಗಲಿಲ್ಲ. ನೀವು ಹಿಂದಕ್ಕೆ ಹೋಗಿ QR ಫೋಟೋ ಆಯ್ಕೆಮಾಡಬಹುದು ಅಥವಾ ಲಿಂಕ್ ಅಂಟಿಸಬಹುದು.',
+  sharedCancelButton: 'ರದ್ದುಮಾಡಿ',
+
   askTrustedContactButton: 'WhatsApp ನಲ್ಲಿ ನಂಬಿಕಸ್ತ ವ್ಯಕ್ತಿಯನ್ನು ಕೇಳಿ',
   askNamedTrustedContactButton: 'WhatsApp ನಲ್ಲಿ {name} ಅವರನ್ನು ಕೇಳಿ',
   askTrustedContactHelp:

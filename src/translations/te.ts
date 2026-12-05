@@ -150,6 +150,20 @@ export const te: TranslationDictionary = {
   nextActionNoFlags:
     'UPI పిన్ వేసే ముందు మీ ఎదురుగా ఉన్న వ్యక్తి లేదా షాప్ పేరు మరియు మొత్తం సరిపోతున్నాయో చూడండి.',
 
+  sharedTitle: 'షేర్ చేసిన కంటెంట్ అందింది',
+  sharedPrivacyNotice:
+    'మీరు ఇక్కడ షేర్ చేసిన సందేశం లేదా ఫోటో మాత్రమే తనిఖీ చేయబడుతుంది. "ఇప్పుడే తనిఖీ చేయండి" నొక్కే వరకు ఏదీ సేవ్ చేయబడదు లేదా పంపబడదు.',
+  sharedImageFoundQr: 'షేర్ చేసిన ఫోటో ({fileName}) నుండి QR కోడ్ చదవబడింది.',
+  sharedTextEditLabel: 'షేర్ చేసిన సందేశం లేదా లింక్ (తనిఖీ చేసే ముందు వ్యక్తిగత వివరాలు తొలగించవచ్చు)',
+  sharedTextEditPlaceholder: 'తనిఖీ చేసే ముందు షేర్ చేసిన సందేశాన్ని చూడండి లేదా మార్చండి',
+  sharedUnsupportedFileTitle: 'ఈ షేర్ చేసిన ఫైల్‌కు మద్దతు లేదు.',
+  sharedUnsupportedFileBody:
+    'దయచేసి దీనికి బదులుగా QR కోడ్ ఫోటో, చెల్లింపు లింక్ లేదా సందేశ టెక్స్ట్ షేర్ చేయండి ({fileName}).',
+  sharedEmptyTitle: 'తనిఖీ చేయడానికి ఏమీ అందలేదు.',
+  sharedEmptyBody:
+    'షేర్ చేసిన సందేశం ఖాళీగా ఉంది లేదా చదవలేకపోయాము. మీరు వెనక్కి వెళ్లి QR ఫోటో ఎంచుకోవచ్చు లేదా లింక్ అతికించవచ్చు.',
+  sharedCancelButton: 'రద్దు చేయండి',
+
   askTrustedContactButton: 'WhatsApp లో నమ్మకమైన వారిని అడగండి',
   askNamedTrustedContactButton: 'WhatsApp లో {name} ను అడగండి',
   askTrustedContactHelp:
