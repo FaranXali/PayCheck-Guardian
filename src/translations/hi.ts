@@ -29,7 +29,7 @@ export const hi: TranslationDictionary = {
   resetSetupButton: 'शुरू से सेटअप करें',
   backButton: 'दूसरा चेक करने के लिए वापस जाएं',
   backGenericButton: 'वापस',
-  openSettingsLabel: 'भाषा बदलें',
+  openSettingsLabel: 'सेटिंग्स',
 
   homeHeroTitle: 'पैसे देने से पहले, आइए जाँच करें।',
   homeHeroBody:

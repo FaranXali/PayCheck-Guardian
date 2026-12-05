@@ -29,7 +29,7 @@ export const kn: TranslationDictionary = {
   resetSetupButton: 'ಮೊದಲಿನಿಂದ ಸೆಟಪ್ ಮಾಡಿ',
   backButton: 'ಇನ್ನೊಂದನ್ನು ಪರೀಕ್ಷಿಸಲು ಹಿಂದಕ್ಕೆ ಹೋಗಿ',
   backGenericButton: 'ಹಿಂದಕ್ಕೆ',
-  openSettingsLabel: 'ಭಾಷೆ ಬದಲಿಸಿ',
+  openSettingsLabel: 'ಸೆಟ್ಟಿಂಗ್‌ಗಳು',
 
   homeHeroTitle: 'ಪಾವತಿಸುವ ಮೊದಲು, ಪರಿಶೀಲಿಸೋಣ.',
   homeHeroBody:

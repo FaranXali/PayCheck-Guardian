@@ -11,7 +11,7 @@ export const en = {
   englishAlwaysOnBadge: 'English is always on',
   selectSecondLanguageLabel: 'Choose one more language',
   continueButton: 'Continue',
-  settingsTitle: 'Change Language & Settings',
+  settingsTitle: 'Settings',
   settingsLanguageSection: 'Language for warnings',
   settingsLanguageHelp:
     'English always stays on. You can change your second language here.',
@@ -28,7 +28,7 @@ export const en = {
   resetSetupButton: 'Start setup again',
   backButton: 'Back to check another',
   backGenericButton: 'Back',
-  openSettingsLabel: 'Change language',
+  openSettingsLabel: 'Settings',
 
   // Simplified Home screen
   homeHeroTitle: "Before you pay, let's check.",

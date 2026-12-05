@@ -29,7 +29,7 @@ export const te: TranslationDictionary = {
   resetSetupButton: 'మొదటి నుండి సెటప్ చేయండి',
   backButton: 'మరోటి తనిఖీ చేయడానికి వెనక్కి వెళ్ళండి',
   backGenericButton: 'వెనక్కి',
-  openSettingsLabel: 'భాష మార్చండి',
+  openSettingsLabel: 'సెట్టింగ్‌లు',
 
   homeHeroTitle: 'చెల్లించే ముందు, తనిఖీ చేద్దాం.',
   homeHeroBody:

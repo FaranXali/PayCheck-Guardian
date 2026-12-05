@@ -64,7 +64,7 @@ describe('PayCheck Guardian product flow', () => {
     ).toBeInTheDocument();
 
     // 4. Switch language from Hindi to Kannada
-    fireEvent.click(screen.getByRole('button', { name: /Change language/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Settings/i }));
     fireEvent.click(screen.getByRole('button', { name: /ಕನ್ನಡ/i }));
     fireEvent.click(screen.getByRole('button', { name: /^Save/i }));
     fireEvent.click(screen.getByRole('button', { name: /Back/i }));
@@ -188,7 +188,7 @@ describe('PayCheck Guardian product flow', () => {
     render(<App />);
 
     // Open Settings and save 3 family members
-    fireEvent.click(screen.getByRole('button', { name: /Change language/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Settings/i }));
     fireEvent.change(document.getElementById('trusted-name-1')!, {
       target: { value: 'Ravi' },
     });

@@ -29,7 +29,7 @@ export const ta: TranslationDictionary = {
   resetSetupButton: 'தொடக்கத்தில் இருந்து அமைக்கவும்',
   backButton: 'மற்றொன்றைச் சரிபார்க்க பின்னால் செல்லவும்',
   backGenericButton: 'பின்னால்',
-  openSettingsLabel: 'மொழியை மாற்று',
+  openSettingsLabel: 'அமைப்புகள்',
 
   homeHeroTitle: 'பணம் செலுத்தும் முன் சரிபார்ப்போம்.',
   homeHeroBody:

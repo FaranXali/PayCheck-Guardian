@@ -1,4 +1,4 @@
-import { ArrowLeft, Globe, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, Settings, ShieldCheck } from 'lucide-react';
 import { getLanguageOption, lookupTranslation } from '../translations';
 import type { RegionalLanguage } from '../types/safety';
 
@@ -59,7 +59,7 @@ export function AppHeader({
             onClick={onOpenSettings}
             className="inline-flex min-h-[48px] items-center gap-2 rounded-[8px] border border-[#B8B1A3] bg-white px-3.5 py-2 text-sm font-bold text-[#141C18] transition-colors hover:bg-[#EFECE4]"
           >
-            <Globe className="h-4 w-4 shrink-0 text-[#124734]" strokeWidth={1.75} aria-hidden="true" />
+            <Settings className="h-4 w-4 shrink-0 text-[#124734]" strokeWidth={1.75} aria-hidden="true" />
             <span>{changeLangLabel}</span>
           </button>
         )}
