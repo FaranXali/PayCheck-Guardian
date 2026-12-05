@@ -166,8 +166,7 @@ export function App() {
       <VerdictPage
         assessment={assessment}
         secondaryLang={secondaryLang}
-        trustedContactName={preferences.trustedContactName}
-        trustedContactPhone={preferences.trustedContactPhone}
+        trustedContacts={preferences.trustedContacts}
         aiChecking={aiChecking}
         aiTacticKeys={aiTacticKeys}
         onCheckAnother={() => {

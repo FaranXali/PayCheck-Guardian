@@ -16,9 +16,10 @@ export const ta: TranslationDictionary = {
   settingsLanguageSection: 'எச்சரிக்கை மொழி',
   settingsLanguageHelp:
     'ஆங்கிலம் எப்போதும் இயக்கத்தில் இருக்கும். உங்கள் இரண்டாவது மொழியை இங்கே மாற்றலாம்.',
-  settingsTrustedContactSection: 'நம்பிக்கையான நபர் (விருப்பமானது)',
+  settingsTrustedContactSection: 'குடும்பத் தொடர்புகள் (அதிகபட்சம் 3, விருப்பமானது)',
   settingsTrustedContactHelp:
-    'உங்களுக்கு நம்பிக்கையான ஒருவரின் பெயர் மற்றும் எண்ணை இந்த மொபைலில் சேமிக்கவும்.',
+    'எச்சரிக்கை வரும்போது உடனே தெரிவிக்க 3 குடும்ப உறுப்பினர்கள் அல்லது நம்பிக்கையான நண்பர்களின் விவரங்களைச் சேமிக்கவும்.',
+  trustedContactSlotLabel: 'குடும்ப உறுப்பினர் {number}',
   trustedContactNameLabel: 'பெயர்',
   trustedContactNamePlaceholder: 'உதாரணம்: மகன் / மகள் / நண்பர்',
   trustedContactPhoneLabel: 'தொலைபேசி எண்',
@@ -166,6 +167,13 @@ export const ta: TranslationDictionary = {
 
   askTrustedContactButton: 'WhatsApp-இல் நம்பிக்கையானவரிடம் கேளுங்கள்',
   askNamedTrustedContactButton: 'WhatsApp-இல் {name}-இடம் கேளுங்கள்',
+  notifyFamilyHeading: 'இந்த எச்சரிக்கையை உங்கள் குடும்பத்திற்குத் தெரிவியுங்கள்',
+  notifyFamilySubtext:
+    'WhatsApp, SMS அல்லது பிற செயலி மூலம் எச்சரிக்கை அனுப்ப கீழே தட்டவும் (நீங்கள் தட்டாமல் எதுவும் அனுப்பப்படாது).',
+  sendGroupSmsButton: 'சேமித்த அனைத்து குடும்ப எண்களுக்கும் ({count}) SMS அனுப்பு',
+  shareViaAppsButton: 'WhatsApp, Telegram அல்லது Instagram வழியாகப் பகிர்',
+  shareAlertCopiedNote:
+    'எச்சரிக்கை நகலெடுக்கப்பட்டது. WhatsApp, Instagram அல்லது Telegram-இல் ஒட்டலாம்.',
   askTrustedContactHelp:
     'நீங்கள் நம்பும் ஒருவர் இதைச் சரிபார்க்க WhatsApp திறக்கும்.',
   aiContextCheckingNote: 'அவர்கள் சொன்னதைச் சரிபார்க்கிறது...',

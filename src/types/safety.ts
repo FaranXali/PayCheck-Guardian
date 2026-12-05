@@ -9,11 +9,15 @@ export interface LanguageOption {
   description: string;
 }
 
+export interface TrustedContact {
+  name: string;
+  phone: string;
+}
+
 export interface UserPreferences {
   preferredLanguage: RegionalLanguage | null;
   onboardingComplete: boolean;
-  trustedContactName: string;
-  trustedContactPhone: string;
+  trustedContacts: TrustedContact[];
 }
 
 export type VerdictLevel = 'STOP' | 'BE_CAREFUL' | 'NO_RED_FLAGS_FOUND';

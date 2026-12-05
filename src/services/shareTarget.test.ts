@@ -84,4 +84,26 @@ describe('shareTarget service', () => {
     expect(getShare?.text).toBe('Urgent electricity bill');
     expect(getShare?.url).toBe('https://example.com');
   });
+
+  it('handles Telegram title+text+url and Instagram URL shares cleanly', async () => {
+    const telegramShare = await consumeIncomingShare(
+      '?title=Telegram+Forward&text=Scan+this+to+receive+refund&url=upi%3A%2F%2Fpay%3Fpa%3Dscam%40ybl%26am%3D500',
+      '/',
+    );
+    expect(telegramShare).not.toBeNull();
+    const telegramCombined = combineSharedText(
+      telegramShare!.title,
+      telegramShare!.text,
+      telegramShare!.url,
+    );
+    expect(extractLinkFromSharedText(telegramCombined)).toBe(
+      'upi://pay?pa=scam@ybl&am=500',
+    );
+
+    const instaUrlShare = await consumeIncomingShare(
+      '?url=https%3A%2F%2Fwww.instagram.com%2Fp%2Ftest123%2F',
+      '/',
+    );
+    expect(instaUrlShare?.url).toBe('https://www.instagram.com/p/test123/');
+  });
 });

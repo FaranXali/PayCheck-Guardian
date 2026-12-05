@@ -86,7 +86,11 @@ async function handleShareTargetPost(request) {
     const title = String(formData.get('title') || '').trim();
     const text = String(formData.get('text') || '').trim();
     const url = String(formData.get('url') || '').trim();
-    const media = formData.get('media');
+    const mediaEntries = formData.getAll('media');
+    const media =
+      mediaEntries.find(
+        (item) => item && typeof item === 'object' && 'arrayBuffer' in item && item.size > 0,
+      ) || null;
 
     const payload = {
       title,

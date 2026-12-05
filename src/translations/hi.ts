@@ -16,9 +16,10 @@ export const hi: TranslationDictionary = {
   settingsLanguageSection: 'चेतावनी की भाषा',
   settingsLanguageHelp:
     'अंग्रेज़ी हमेशा चालू रहती है। आप यहाँ अपनी दूसरी भाषा बदल सकते हैं।',
-  settingsTrustedContactSection: 'भरोसेमंद व्यक्ति (वैकल्पिक)',
+  settingsTrustedContactSection: 'परिवार के संपर्क (अधिकतम 3, वैकल्पिक)',
   settingsTrustedContactHelp:
-    'अपने किसी भरोसेमंद व्यक्ति का नाम और नंबर इस फ़ोन में सेव करें।',
+    'चेतावनी मिलने पर तुरंत खबर करने के लिए अपने 3 भरोसेमंद परिवारजनों के नाम और नंबर यहाँ सेव करें।',
+  trustedContactSlotLabel: 'परिवारजन {number}',
   trustedContactNameLabel: 'नाम',
   trustedContactNamePlaceholder: 'उदाहरण: बेटा / बेटी / मित्र',
   trustedContactPhoneLabel: 'फ़ोन नंबर',
@@ -166,6 +167,13 @@ export const hi: TranslationDictionary = {
 
   askTrustedContactButton: 'WhatsApp पर भरोसेमंद व्यक्ति से पूछें',
   askNamedTrustedContactButton: 'WhatsApp पर {name} से पूछें',
+  notifyFamilyHeading: 'अपने परिवार को इस चेतावनी की सूचना दें',
+  notifyFamilySubtext:
+    'WhatsApp, SMS या किसी अन्य ऐप से चेतावनी भेजने के लिए नीचे दबाएँ (आपके दबाए बिना कुछ नहीं भेजा जाता)।',
+  sendGroupSmsButton: 'सभी सेव किए गए परिवार नंबरों ({count}) को SMS भेजें',
+  shareViaAppsButton: 'WhatsApp, Telegram या Instagram से शेयर करें',
+  shareAlertCopiedNote:
+    'चेतावनी कॉपी हो गई है। आप इसे WhatsApp, Instagram या Telegram में पेस्ट कर सकते हैं।',
   askTrustedContactHelp:
     'WhatsApp खुलेगा ताकि आपका भरोसेमंद व्यक्ति इसे जाँच सके।',
   aiContextCheckingNote: 'उन्होंने जो कहा उसकी जाँच हो रही है...',

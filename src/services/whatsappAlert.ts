@@ -1,5 +1,5 @@
 import { lookupTranslation, type TranslationKey } from '../translations';
-import type { SafetyAssessment } from '../types/safety';
+import type { SafetyAssessment, TrustedContact } from '../types/safety';
 
 /**
  * Normalizes a saved Indian phone number for wa.me deep links.
@@ -17,6 +17,11 @@ export function normalizeWhatsAppPhone(rawPhone: string): string {
     return digits;
   }
   return '';
+}
+
+export function formatSmsPhone(rawPhone: string): string {
+  const normalized = normalizeWhatsAppPhone(rawPhone);
+  return normalized ? `+${normalized}` : '';
 }
 
 export function buildWhatsAppAlertText(
@@ -85,4 +90,20 @@ export function buildWhatsAppAlertUrl(
   return phone
     ? `https://wa.me/${phone}?text=${encodedText}`
     : `https://wa.me/?text=${encodedText}`;
+}
+
+export function buildGroupSmsAlertUrl(
+  assessment: SafetyAssessment<TranslationKey>,
+  contacts: TrustedContact[],
+): string | null {
+  const recipients = contacts
+    .map((contact) => formatSmsPhone(contact.phone))
+    .filter((phone, index, arr) => phone.length > 0 && arr.indexOf(phone) === index);
+
+  if (recipients.length === 0) {
+    return null;
+  }
+
+  const message = buildWhatsAppAlertText(assessment, '').replace(/\*/g, '');
+  return `sms:${recipients.join(',')}?body=${encodeURIComponent(message)}`;
 }

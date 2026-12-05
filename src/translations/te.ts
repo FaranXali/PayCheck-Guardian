@@ -16,9 +16,10 @@ export const te: TranslationDictionary = {
   settingsLanguageSection: 'హెచ్చరిక భాష',
   settingsLanguageHelp:
     'ఇంగ్లీష్ ఎల్లప్పుడూ ఆన్‌లో ఉంటుంది. మీ రెండవ భాషను ఇక్కడ మార్చుకోవచ్చు.',
-  settingsTrustedContactSection: 'నమ్మకమైన వ్యక్తి (ఐచ్ఛికం)',
+  settingsTrustedContactSection: 'కుటుంబ సంప్రదింపులు (గరిష్టంగా 3, ఐచ్ఛికం)',
   settingsTrustedContactHelp:
-    'మీకు నమ్మకం ఉన్న వ్యక్తి పేరు మరియు ఫోన్ నంబర్‌ను ఈ ఫోన్‌లో సేవ్ చేసుకోండి.',
+    'హెచ్చరిక వచ్చినప్పుడు వెంటనే తెలియజేయడానికి గరిష్టంగా 3 కుటుంబ సభ్యులు లేదా నమ్మకమైన స్నేహితుల వివరాలు సేవ్ చేయండి.',
+  trustedContactSlotLabel: 'కుటుంబ సభ్యుడు {number}',
   trustedContactNameLabel: 'పేరు',
   trustedContactNamePlaceholder: 'ఉదాహరణ: కొడుకు / కూతురు / స్నేహితుడు',
   trustedContactPhoneLabel: 'ఫోన్ నంబర్',
@@ -166,6 +167,13 @@ export const te: TranslationDictionary = {
 
   askTrustedContactButton: 'WhatsApp లో నమ్మకమైన వారిని అడగండి',
   askNamedTrustedContactButton: 'WhatsApp లో {name} ను అడగండి',
+  notifyFamilyHeading: 'ఈ హెచ్చరిక గురించి మీ కుటుంబానికి తెలియజేయండి',
+  notifyFamilySubtext:
+    'WhatsApp, SMS లేదా మరో యాప్ ద్వారా హెచ్చరిక పంపడానికి క్రింద నొక్కండి (మీరు నొక్కకుండా ఏదీ పంపబడదు).',
+  sendGroupSmsButton: 'సేవ్ చేసిన అన్ని కుటుంబ నంబర్లకు ({count}) SMS పంపండి',
+  shareViaAppsButton: 'WhatsApp, Telegram లేదా Instagram ద్వారా షేర్ చేయండి',
+  shareAlertCopiedNote:
+    'హెచ్చరిక కాపీ చేయబడింది. దీన్ని WhatsApp, Instagram లేదా Telegram లో అతికించవచ్చు.',
   askTrustedContactHelp:
     'మీకు నమ్మకం ఉన్నవారు దీన్ని తనిఖీ చేసేందుకు WhatsApp తెరుచుకుంటుంది.',
   aiContextCheckingNote: 'వారు చెప్పినదాన్ని తనిఖీ చేస్తోంది...',

@@ -5,7 +5,9 @@ import {
   ChevronDown,
   ChevronUp,
   MessageCircle,
+  MessageSquareText,
   OctagonAlert,
+  Share2,
   Square,
   Volume2,
 } from 'lucide-react';
@@ -16,15 +18,24 @@ import {
   speakBilingualWarning,
   stopSpeaking,
 } from '../services/voiceWarning';
-import { buildWhatsAppAlertUrl } from '../services/whatsappAlert';
+import {
+  buildGroupSmsAlertUrl,
+  buildWhatsAppAlertText,
+  buildWhatsAppAlertUrl,
+  normalizeWhatsAppPhone,
+} from '../services/whatsappAlert';
 import { lookupTranslation, type TranslationKey } from '../translations';
-import type { RegionalLanguage, SafetyAssessment, VerdictLevel } from '../types/safety';
+import type {
+  RegionalLanguage,
+  SafetyAssessment,
+  TrustedContact,
+  VerdictLevel,
+} from '../types/safety';
 
 interface VerdictPageProps {
   assessment: SafetyAssessment<TranslationKey>;
   secondaryLang: RegionalLanguage;
-  trustedContactName?: string;
-  trustedContactPhone?: string;
+  trustedContacts?: TrustedContact[];
   aiChecking?: boolean;
   aiTacticKeys?: TranslationKey[];
   onCheckAnother: () => void;
@@ -73,8 +84,7 @@ function VerdictIcon({ verdict, className }: { verdict: VerdictLevel; className:
 export function VerdictPage({
   assessment,
   secondaryLang,
-  trustedContactName = '',
-  trustedContactPhone = '',
+  trustedContacts = [],
   aiChecking = false,
   aiTacticKeys = [],
   onCheckAnother,
@@ -82,6 +92,7 @@ export function VerdictPage({
 }: VerdictPageProps) {
   const [showDetails, setShowDetails] = useState(false);
   const [isSpeaking, setIsSpeaking] = useState(false);
+  const [shareCopied, setShareCopied] = useState(false);
   const [speechNoticeKey, setSpeechNoticeKey] = useState<
     'speechNotSupportedNote' | 'speechEnglishOnlyNote' | null
   >(null);
@@ -121,22 +132,35 @@ export function VerdictPage({
       : [];
   const reasonFindings = warningFindings.length > 0 ? warningFindings : neutralFindings;
 
-  const whatsappUrl = buildWhatsAppAlertUrl(
-    assessment,
-    trustedContactName,
-    trustedContactPhone,
+  const activeContacts = trustedContacts.filter(
+    (contact) => normalizeWhatsAppPhone(contact.phone).length > 0,
   );
-  const hasNamedContact = trustedContactName.trim().length > 0;
-  const whatsappButtonEn = hasNamedContact
-    ? lookupTranslation('en', 'askNamedTrustedContactButton', {
-        name: trustedContactName.trim(),
-      }).text
-    : lookupTranslation('en', 'askTrustedContactButton').text;
-  const whatsappButtonRegional = hasNamedContact
-    ? lookupTranslation(secondaryLang, 'askNamedTrustedContactButton', {
-        name: trustedContactName.trim(),
-      }).text
-    : lookupTranslation(secondaryLang, 'askTrustedContactButton').text;
+  const groupSmsUrl = buildGroupSmsAlertUrl(assessment, activeContacts);
+  const isAlertRaised = verdict === 'STOP' || verdict === 'BE_CAREFUL';
+
+  const handleShareViaApps = async () => {
+    const shareText = buildWhatsAppAlertText(assessment, '').replace(/\*/g, '');
+    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+      try {
+        await navigator.share({
+          title: 'PayCheck Guardian Alert',
+          text: shareText,
+        });
+        return;
+      } catch {
+        // User cancelled or share failed; fall back to clipboard copy below.
+      }
+    }
+
+    try {
+      if (typeof navigator !== 'undefined' && navigator.clipboard) {
+        await navigator.clipboard.writeText(shareText);
+        setShareCopied(true);
+      }
+    } catch {
+      // Ignore clipboard failures in restricted contexts.
+    }
+  };
 
   const handleToggleSpeech = () => {
     if (isSpeaking) {
@@ -334,8 +358,8 @@ export function VerdictPage({
           </section>
         )}
 
-        {/* Clear next step */}
-        <section className="space-y-4 border-b border-[#DDD8CE] py-6">
+        {/* Clear next step + Family alert actions */}
+        <section className="space-y-5 border-b border-[#DDD8CE] py-6">
           <BilingualBlock
             textKey={assessment.recommendedActionKey}
             secondaryLang={secondaryLang}
@@ -343,20 +367,113 @@ export function VerdictPage({
             secondaryClassName="text-base font-medium leading-relaxed text-[#46524B]"
           />
 
-          {/* Ask trusted contact on WhatsApp */}
-          <div className="space-y-1.5 pt-1">
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex min-h-[54px] w-full items-center justify-center gap-2.5 rounded-[8px] border-2 border-[#124734] bg-white px-4 py-3 text-base font-bold text-[#124734] transition-colors hover:bg-[#E8F1EC]"
+          <div className="space-y-3 pt-1">
+            {isAlertRaised && (
+              <div className="space-y-1">
+                <BilingualBlock
+                  textKey="notifyFamilyHeading"
+                  secondaryLang={secondaryLang}
+                  englishClassName="text-base font-extrabold text-[#B42318]"
+                  secondaryClassName="text-sm font-bold text-[#5C1111]"
+                />
+                <p className="text-sm text-[#46524B]">
+                  {lookupTranslation('en', 'notifyFamilySubtext').text}
+                </p>
+              </div>
+            )}
+
+            {/* Individual WhatsApp buttons for each saved family member (up to 3) */}
+            {activeContacts.length > 0 ? (
+              <div className="space-y-2.5">
+                {activeContacts.map((contact, idx) => {
+                  const displayName = contact.name.trim() || contact.phone.trim();
+                  const contactUrl = buildWhatsAppAlertUrl(
+                    assessment,
+                    contact.name,
+                    contact.phone,
+                  );
+                  return (
+                    <a
+                      key={`${contact.phone}-${idx}`}
+                      href={contactUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex min-h-[54px] w-full items-center justify-center gap-2.5 rounded-[8px] border-2 border-[#124734] bg-white px-4 py-3 text-base font-bold text-[#124734] transition-colors hover:bg-[#E8F1EC]"
+                    >
+                      <MessageCircle
+                        className="h-5 w-5 shrink-0"
+                        strokeWidth={1.75}
+                        aria-hidden="true"
+                      />
+                      <span>
+                        {
+                          lookupTranslation('en', 'askNamedTrustedContactButton', {
+                            name: displayName,
+                          }).text
+                        }
+                      </span>
+                    </a>
+                  );
+                })}
+
+                {groupSmsUrl && (
+                  <a
+                    href={groupSmsUrl}
+                    className="flex min-h-[54px] w-full items-center justify-center gap-2.5 rounded-[8px] bg-[#124734] px-4 py-3 text-base font-bold text-white transition-colors hover:bg-[#0C3325]"
+                  >
+                    <MessageSquareText
+                      className="h-5 w-5 shrink-0"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                    <span>
+                      {
+                        lookupTranslation('en', 'sendGroupSmsButton', {
+                          count: String(activeContacts.length),
+                        }).text
+                      }
+                    </span>
+                  </a>
+                )}
+              </div>
+            ) : (
+              <div className="space-y-1.5">
+                <a
+                  href={buildWhatsAppAlertUrl(assessment, '', '')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex min-h-[54px] w-full items-center justify-center gap-2.5 rounded-[8px] border-2 border-[#124734] bg-white px-4 py-3 text-base font-bold text-[#124734] transition-colors hover:bg-[#E8F1EC]"
+                >
+                  <MessageCircle
+                    className="h-5 w-5 shrink-0"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                  <span>{lookupTranslation('en', 'askTrustedContactButton').text}</span>
+                </a>
+                <p
+                  className="text-center text-sm font-medium text-[#46524B]"
+                  lang={secondaryLang}
+                >
+                  {lookupTranslation(secondaryLang, 'askTrustedContactButton').text}
+                </p>
+              </div>
+            )}
+
+            <button
+              type="button"
+              onClick={handleShareViaApps}
+              className="flex min-h-[50px] w-full items-center justify-center gap-2 rounded-[8px] border border-[#B8B1A3] bg-white px-4 py-2.5 text-sm font-bold text-[#141C18] transition-colors hover:bg-[#EFECE4]"
             >
-              <MessageCircle className="h-5 w-5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-              <span>{whatsappButtonEn}</span>
-            </a>
-            <p className="text-center text-sm font-medium text-[#46524B]" lang={secondaryLang}>
-              {whatsappButtonRegional}
-            </p>
+              <Share2 className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+              <span>{lookupTranslation('en', 'shareViaAppsButton').text}</span>
+            </button>
+
+            {shareCopied && (
+              <p className="text-center text-sm font-semibold text-[#124734]">
+                {lookupTranslation('en', 'shareAlertCopiedNote').text}
+              </p>
+            )}
           </div>
         </section>
 

@@ -15,9 +15,10 @@ export const en = {
   settingsLanguageSection: 'Language for warnings',
   settingsLanguageHelp:
     'English always stays on. You can change your second language here.',
-  settingsTrustedContactSection: 'Trusted person (Optional)',
+  settingsTrustedContactSection: 'Family contacts (Up to 3, Optional)',
   settingsTrustedContactHelp:
-    'Save the name and number of someone you trust on this phone.',
+    'Save up to 3 family members or trusted friends so you can alert them quickly if a warning appears.',
+  trustedContactSlotLabel: 'Family member {number}',
   trustedContactNameLabel: 'Name',
   trustedContactNamePlaceholder: 'Example: Son / Daughter / Friend',
   trustedContactPhoneLabel: 'Phone number',
@@ -176,6 +177,13 @@ export const en = {
   // Bottom actions, WhatsApp & AI Context (reviewed static strings)
   askTrustedContactButton: 'Ask a trusted person on WhatsApp',
   askNamedTrustedContactButton: 'Ask {name} on WhatsApp',
+  notifyFamilyHeading: 'Notify your family about this alert',
+  notifyFamilySubtext:
+    'Tap below to send this warning via WhatsApp, SMS, or another app (nothing is sent without your tap).',
+  sendGroupSmsButton: 'Send SMS to all saved family numbers ({count})',
+  shareViaAppsButton: 'Share via WhatsApp, Telegram, or Instagram',
+  shareAlertCopiedNote:
+    'Alert text copied. Paste it into WhatsApp, Instagram, or Telegram.',
   askTrustedContactHelp:
     'Opens WhatsApp with a summary so someone you trust can check it for you.',
   aiContextCheckingNote: 'Checking what they told you...',

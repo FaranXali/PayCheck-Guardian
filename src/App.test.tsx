@@ -168,4 +168,76 @@ describe('PayCheck Guardian product flow', () => {
     });
     expect(screen.getByRole('button', { name: /Check now/i })).toBeDisabled();
   });
+
+  it('saves 3 family member contacts in Settings and displays notification options on a STOP alert', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+      new Response(JSON.stringify({ status: 'unavailable', tactics: [] }), {
+        status: 503,
+      }),
+    );
+
+    window.localStorage.setItem(
+      'paycheck_guardian_preferences_v1',
+      JSON.stringify({
+        preferredLanguage: 'hi',
+        onboardingComplete: true,
+        trustedContacts: [],
+      }),
+    );
+
+    render(<App />);
+
+    // Open Settings and save 3 family members
+    fireEvent.click(screen.getByRole('button', { name: /Change language/i }));
+    fireEvent.change(document.getElementById('trusted-name-1')!, {
+      target: { value: 'Ravi' },
+    });
+    fireEvent.change(document.getElementById('trusted-phone-1')!, {
+      target: { value: '9876543210' },
+    });
+    fireEvent.change(document.getElementById('trusted-name-2')!, {
+      target: { value: 'Priya' },
+    });
+    fireEvent.change(document.getElementById('trusted-phone-2')!, {
+      target: { value: '9811122233' },
+    });
+    fireEvent.change(document.getElementById('trusted-name-3')!, {
+      target: { value: 'Dad' },
+    });
+    fireEvent.change(document.getElementById('trusted-phone-3')!, {
+      target: { value: '9822233344' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /^Save/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Back/i }));
+
+    // Trigger a STOP alert
+    fireEvent.click(screen.getByRole('button', { name: /Paste a payment link/i }));
+    fireEvent.change(screen.getByLabelText(/Paste the payment link here/i), {
+      target: {
+        value:
+          'upi://pay?pa=refundhelp@ybl&pn=Refund%20Help&am=2500&cu=INR&tn=Claim%20Refund',
+      },
+    });
+    fireEvent.change(screen.getByLabelText(/What did they tell you/i), {
+      target: { value: 'Scan to receive your refund.' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /Check now/i }));
+
+    await waitFor(() => {
+      expect(screen.getByText('STOP! Do not enter your UPI PIN.')).toBeInTheDocument();
+    });
+
+    expect(
+      screen.getByText('Notify your family about this alert'),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Ask Ravi on WhatsApp/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Ask Priya on WhatsApp/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Ask Dad on WhatsApp/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: /Send SMS to all saved family numbers \(3\)/i }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: /Share via WhatsApp, Telegram, or Instagram/i }),
+    ).toBeInTheDocument();
+  });
 });

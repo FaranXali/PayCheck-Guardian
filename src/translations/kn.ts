@@ -16,9 +16,10 @@ export const kn: TranslationDictionary = {
   settingsLanguageSection: 'ಎಚ್ಚರಿಕೆಯ ಭಾಷೆ',
   settingsLanguageHelp:
     'ಇಂಗ್ಲಿಷ್ ಯಾವಾಗಲೂ ಆನ್ ಆಗಿರುತ್ತದೆ. ನಿಮ್ಮ ಎರಡನೇ ಭಾಷೆಯನ್ನು ಇಲ್ಲಿ ಬದಲಾಯಿಸಬಹುದು.',
-  settingsTrustedContactSection: 'ನಂಬಿಕಸ್ತ ವ್ಯಕ್ತಿ (ಐಚ್ಛಿಕ)',
+  settingsTrustedContactSection: 'ಕುಟುಂಬದ ಸಂಪರ್ಕಗಳು (ಗರಿಷ್ಠ 3, ಐಚ್ಛಿಕ)',
   settingsTrustedContactHelp:
-    'ನಿಮಗೆ ನಂಬಿಕೆ ಇರುವವರ ಹೆಸರು ಮತ್ತು ಫೋನ್ ಸಂಖ್ಯೆಯನ್ನು ಈ ಫೋನ್‌ನಲ್ಲಿ ಉಳಿಸಿ.',
+    'ಎಚ್ಚರಿಕೆ ಕಾಣಿಸಿದಾಗ ತಕ್ಷಣ ತಿಳಿಸಲು ಗರಿಷ್ಠ 3 ಕುಟುಂಬ ಸದಸ್ಯರು ಅಥವಾ ನಂಬಿಕಸ್ತ ಸ್ನೇಹಿತರ ಹೆಸರು ಮತ್ತು ಸಂಖ್ಯೆಗಳನ್ನು ಉಳಿಸಿ.',
+  trustedContactSlotLabel: 'ಕುಟುಂಬದ ಸದಸ್ಯ {number}',
   trustedContactNameLabel: 'ಹೆಸರು',
   trustedContactNamePlaceholder: 'ಉದಾಹರಣೆ: ಮಗ / ಮಗಳು / ಸ್ನೇಹಿತ',
   trustedContactPhoneLabel: 'ಫೋನ್ ಸಂಖ್ಯೆ',
@@ -166,6 +167,13 @@ export const kn: TranslationDictionary = {
 
   askTrustedContactButton: 'WhatsApp ನಲ್ಲಿ ನಂಬಿಕಸ್ತ ವ್ಯಕ್ತಿಯನ್ನು ಕೇಳಿ',
   askNamedTrustedContactButton: 'WhatsApp ನಲ್ಲಿ {name} ಅವರನ್ನು ಕೇಳಿ',
+  notifyFamilyHeading: 'ಈ ಎಚ್ಚರಿಕೆಯ ಬಗ್ಗೆ ನಿಮ್ಮ ಕುಟುಂಬಕ್ಕೆ ತಿಳಿಸಿ',
+  notifyFamilySubtext:
+    'WhatsApp, SMS ಅಥವಾ ಬೇರೆ ಆ್ಯಪ್ ಮೂಲಕ ಎಚ್ಚರಿಕೆ ಕಳುಹಿಸಲು ಕೆಳಗೆ ಒತ್ತಿರಿ (ನೀವು ಒತ್ತದೆ ಏನನ್ನೂ ಕಳುಹಿಸುವುದಿಲ್ಲ).',
+  sendGroupSmsButton: 'ಉಳಿಸಿದ ಎಲ್ಲಾ ಕುಟುಂಬ ಸಂಖ್ಯೆಗಳಿಗೆ ({count}) SMS ಕಳುಹಿಸಿ',
+  shareViaAppsButton: 'WhatsApp, Telegram ಅಥವಾ Instagram ಮೂಲಕ ಹಂಚಿಕೊಳ್ಳಿ',
+  shareAlertCopiedNote:
+    'ಎಚ್ಚರಿಕೆ ಪಠ್ಯ ನಕಲಿಸಲಾಗಿದೆ. ಅದನ್ನು WhatsApp, Instagram ಅಥವಾ Telegram ನಲ್ಲಿ ಅಂಟಿಸಬಹುದು.',
   askTrustedContactHelp:
     'ನೀವು ನಂಬುವವರು ಇದನ್ನು ಪರಿಶೀಲಿಸಲು WhatsApp ತೆರೆಯುತ್ತದೆ.',
   aiContextCheckingNote: 'ಅವರು ಹೇಳಿದ ಮಾತನ್ನು ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ...',
