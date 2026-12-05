@@ -18,6 +18,7 @@ import {
   speakBilingualWarning,
   stopSpeaking,
 } from '../services/voiceWarning';
+import type { AutoWhatsAppResult } from '../services/autoWhatsAppNotify';
 import {
   buildGroupSmsAlertUrl,
   buildWhatsAppAlertText,
@@ -36,6 +37,7 @@ interface VerdictPageProps {
   assessment: SafetyAssessment<TranslationKey>;
   secondaryLang: RegionalLanguage;
   trustedContacts?: TrustedContact[];
+  autoWhatsAppResult?: AutoWhatsAppResult;
   aiChecking?: boolean;
   aiTacticKeys?: TranslationKey[];
   onCheckAnother: () => void;
@@ -85,6 +87,7 @@ export function VerdictPage({
   assessment,
   secondaryLang,
   trustedContacts = [],
+  autoWhatsAppResult,
   aiChecking = false,
   aiTacticKeys = [],
   onCheckAnother,
@@ -381,6 +384,67 @@ export function VerdictPage({
                 </p>
               </div>
             )}
+
+            {autoWhatsAppResult &&
+              autoWhatsAppResult.status !== 'idle' &&
+              autoWhatsAppResult.status !== 'skipped' && (
+                <div
+                  role="status"
+                  className={`rounded-[8px] border p-3.5 text-sm ${
+                    autoWhatsAppResult.status === 'sent'
+                      ? 'border-[#2A6F4E] bg-[#EFF6F2] text-[#0E3526]'
+                      : autoWhatsAppResult.status === 'sending'
+                        ? 'border-[#DDD8CE] bg-white text-[#141C18]'
+                        : 'border-[#C47F17] bg-[#FDF8EC] text-[#4E2F05]'
+                  }`}
+                >
+                  {autoWhatsAppResult.status === 'sending' && (
+                    <BilingualBlock
+                      textKey="autoNotifySending"
+                      secondaryLang={secondaryLang}
+                      englishClassName="text-sm font-bold"
+                      secondaryClassName="text-xs font-medium"
+                    />
+                  )}
+                  {autoWhatsAppResult.status === 'sent' && (
+                    <BilingualBlock
+                      textKey="autoNotifySent"
+                      secondaryLang={secondaryLang}
+                      params={{ count: String(autoWhatsAppResult.sentCount) }}
+                      englishClassName="text-sm font-bold"
+                      secondaryClassName="text-xs font-medium"
+                    />
+                  )}
+                  {autoWhatsAppResult.status === 'partial' && (
+                    <BilingualBlock
+                      textKey="autoNotifyPartial"
+                      secondaryLang={secondaryLang}
+                      params={{
+                        sent: String(autoWhatsAppResult.sentCount),
+                        failed: String(autoWhatsAppResult.failedCount),
+                      }}
+                      englishClassName="text-sm font-bold"
+                      secondaryClassName="text-xs font-medium"
+                    />
+                  )}
+                  {autoWhatsAppResult.status === 'unconfigured' && (
+                    <BilingualBlock
+                      textKey="autoNotifyUnconfigured"
+                      secondaryLang={secondaryLang}
+                      englishClassName="text-sm font-bold"
+                      secondaryClassName="text-xs font-medium"
+                    />
+                  )}
+                  {autoWhatsAppResult.status === 'failed' && (
+                    <BilingualBlock
+                      textKey="autoNotifyFailed"
+                      secondaryLang={secondaryLang}
+                      englishClassName="text-sm font-bold"
+                      secondaryClassName="text-xs font-medium"
+                    />
+                  )}
+                </div>
+              )}
 
             {/* Individual WhatsApp buttons for each saved family member (up to 3) */}
             {activeContacts.length > 0 ? (

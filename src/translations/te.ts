@@ -24,6 +24,18 @@ export const te: TranslationDictionary = {
   trustedContactNamePlaceholder: 'ఉదాహరణ: కొడుకు / కూతురు / స్నేహితుడు',
   trustedContactPhoneLabel: 'ఫోన్ నంబర్',
   trustedContactPhonePlaceholder: 'ఉదాహరణ: 9876543210',
+  autoNotifyWhatsAppToggle:
+    'STOP హెచ్చరిక వచ్చినప్పుడు సేవ్ చేసిన కుటుంబ నంబర్లకు ఆటోమేటిక్‌గా WhatsApp అలర్ట్ పంపండి',
+  autoNotifyWhatsAppHelp:
+    'దీనికి సర్వర్‌లో WhatsApp Business / Twilio WhatsApp API కీ సెట్ చేసి ఉండాలి.',
+  autoNotifySending: 'కుటుంబ సంప్రదింపులకు ఆటోమేటిక్‌గా WhatsApp అలర్ట్ పంపుతోంది...',
+  autoNotifySent: '{count} కుటుంబ సంప్రదింపు(లకు) ఆటోమేటిక్ WhatsApp అలర్ట్ పంపబడింది.',
+  autoNotifyPartial:
+    '{sent} నంబర్‌కు పంపబడింది, {failed} విఫలమైంది. అవసరమైతే క్రింది బటన్లు నొక్కండి.',
+  autoNotifyUnconfigured:
+    'సర్వర్‌లో ఆటోమేటిక్ WhatsApp సేవ ఇంకా కనెక్ట్ కాలేదు. ఇప్పుడే పంపడానికి క్రింది బటన్ నొక్కండి.',
+  autoNotifyFailed:
+    'ఆటోమేటిక్ WhatsApp అలర్ట్ పంపలేకపోయాము. ఇప్పుడే పంపడానికి క్రింది బటన్ నొక్కండి.',
   saveSettingsButton: 'సేవ్ చేయండి',
   settingsSavedMessage: 'ఈ ఫోన్‌లో సేవ్ చేయబడింది.',
   resetSetupButton: 'మొదటి నుండి సెటప్ చేయండి',

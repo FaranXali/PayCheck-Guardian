@@ -23,6 +23,18 @@ export const en = {
   trustedContactNamePlaceholder: 'Example: Son / Daughter / Friend',
   trustedContactPhoneLabel: 'Phone number',
   trustedContactPhonePlaceholder: 'Example: 9876543210',
+  autoNotifyWhatsAppToggle:
+    'Automatically send a WhatsApp alert to saved family numbers on STOP warnings',
+  autoNotifyWhatsAppHelp:
+    'Requires a WhatsApp Business / Twilio WhatsApp API key configured on the server.',
+  autoNotifySending: 'Sending automatic WhatsApp alert to family contacts...',
+  autoNotifySent: 'Automatic WhatsApp alert sent to {count} family contact(s).',
+  autoNotifyPartial:
+    'Automatic WhatsApp alert sent to {sent} contact(s), failed for {failed}. Use the buttons below if needed.',
+  autoNotifyUnconfigured:
+    'Automatic WhatsApp sending is not connected on the server yet. Tap a button below to send on WhatsApp now.',
+  autoNotifyFailed:
+    'Could not send automatic WhatsApp alert. Please tap a button below to send on WhatsApp now.',
   saveSettingsButton: 'Save',
   settingsSavedMessage: 'Saved on this phone.',
   resetSetupButton: 'Start setup again',

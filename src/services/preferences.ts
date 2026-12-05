@@ -20,6 +20,7 @@ export const DEFAULT_PREFERENCES: UserPreferences = {
   preferredLanguage: null,
   onboardingComplete: false,
   trustedContacts: createEmptyContacts(),
+  autoNotifyFamilyOnStop: false,
 };
 
 export function isValidRegionalLanguage(value: unknown): value is RegionalLanguage {
@@ -85,6 +86,7 @@ export function loadPreferences(): UserPreferences {
       preferredLanguage,
       onboardingComplete: Boolean(parsed.onboardingComplete && preferredLanguage),
       trustedContacts,
+      autoNotifyFamilyOnStop: Boolean(parsed.autoNotifyFamilyOnStop),
     };
   } catch {
     return {
@@ -101,6 +103,7 @@ export function savePreferences(prefs: UserPreferences): UserPreferences {
       : null,
     onboardingComplete: Boolean(prefs.onboardingComplete && prefs.preferredLanguage),
     trustedContacts: normalizeContacts(prefs.trustedContacts),
+    autoNotifyFamilyOnStop: Boolean(prefs.autoNotifyFamilyOnStop),
   };
 
   try {

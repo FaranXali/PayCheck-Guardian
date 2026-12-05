@@ -240,4 +240,71 @@ describe('PayCheck Guardian product flow', () => {
       screen.getByRole('button', { name: /Share via WhatsApp, Telegram, or Instagram/i }),
     ).toBeInTheDocument();
   });
+
+  it('automatically notifies saved family contacts on WhatsApp when opted-in and STOP triggers', async () => {
+    const fetchSpy = vi
+      .spyOn(globalThis, 'fetch')
+      .mockImplementation((input) => {
+        const url = typeof input === 'string' ? input : input.toString();
+        if (url.includes('/api/notify-whatsapp')) {
+          return Promise.resolve(
+            new Response(
+              JSON.stringify({ status: 'sent', sentCount: 2, failedCount: 0 }),
+              { status: 200, headers: { 'Content-Type': 'application/json' } },
+            ),
+          );
+        }
+        return Promise.resolve(
+          new Response(JSON.stringify({ status: 'unavailable', tactics: [] }), {
+            status: 503,
+          }),
+        );
+      });
+
+    window.localStorage.setItem(
+      'paycheck_guardian_preferences_v1',
+      JSON.stringify({
+        preferredLanguage: 'hi',
+        onboardingComplete: true,
+        trustedContacts: [
+          { name: 'Ravi', phone: '9876543210' },
+          { name: 'Priya', phone: '9811122233' },
+          { name: '', phone: '' },
+        ],
+        autoNotifyFamilyOnStop: false,
+      }),
+    );
+
+    render(<App />);
+
+    // Enable auto-notify toggle in Settings
+    fireEvent.click(screen.getByRole('button', { name: /Settings/i }));
+    fireEvent.click(
+      screen.getByLabelText(/Automatically send a WhatsApp alert to saved family numbers/i),
+    );
+    fireEvent.click(screen.getByRole('button', { name: /^Save/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Back/i }));
+
+    // Trigger STOP alert
+    fireEvent.click(screen.getByRole('button', { name: /Paste a payment link/i }));
+    fireEvent.change(screen.getByLabelText(/Paste the payment link here/i), {
+      target: {
+        value:
+          'upi://pay?pa=refundhelp@ybl&pn=Refund%20Help&am=2500&cu=INR&tn=Claim%20Refund',
+      },
+    });
+    fireEvent.change(screen.getByLabelText(/What did they tell you/i), {
+      target: { value: 'Scan to receive your refund.' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /Check now/i }));
+
+    await waitFor(() => {
+      expect(
+        screen.getByText('Automatic WhatsApp alert sent to 2 family contact(s).'),
+      ).toBeInTheDocument();
+    });
+    expect(
+      fetchSpy.mock.calls.some(([url]) => String(url).includes('/api/notify-whatsapp')),
+    ).toBe(true);
+  });
 });

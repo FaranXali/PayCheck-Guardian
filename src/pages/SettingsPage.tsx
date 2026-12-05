@@ -31,6 +31,9 @@ export function SettingsPage({
     });
     return base;
   });
+  const [autoNotify, setAutoNotify] = useState<boolean>(
+    preferences.autoNotifyFamilyOnStop,
+  );
   const [savedBanner, setSavedBanner] = useState(false);
 
   const handleContactChange = (
@@ -52,6 +55,7 @@ export function SettingsPage({
       preferredLanguage: selectedLang,
       onboardingComplete: true,
       trustedContacts: contacts,
+      autoNotifyFamilyOnStop: autoNotify,
     });
     setSavedBanner(true);
   };
@@ -219,6 +223,29 @@ export function SettingsPage({
                 );
               })}
             </div>
+
+            <label className="mt-4 flex cursor-pointer items-start gap-3 rounded-[8px] border border-[#DDD8CE] bg-white p-3.5">
+              <input
+                type="checkbox"
+                checked={autoNotify}
+                onChange={(e) => {
+                  setAutoNotify(e.target.checked);
+                  setSavedBanner(false);
+                }}
+                className="mt-1 h-5 w-5 shrink-0 accent-[#124734]"
+              />
+              <div className="space-y-1">
+                <span className="block text-sm font-bold text-[#141C18]">
+                  {lookupTranslation('en', 'autoNotifyWhatsAppToggle').text}
+                </span>
+                <span className="block text-xs text-[#46524B]" lang={selectedLang}>
+                  {lookupTranslation(selectedLang, 'autoNotifyWhatsAppToggle').text}
+                </span>
+                <span className="block text-xs text-[#46524B]">
+                  {lookupTranslation('en', 'autoNotifyWhatsAppHelp').text}
+                </span>
+              </div>
+            </label>
           </section>
 
           {savedBanner && (

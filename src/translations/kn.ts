@@ -24,6 +24,18 @@ export const kn: TranslationDictionary = {
   trustedContactNamePlaceholder: 'ಉದಾಹರಣೆ: ಮಗ / ಮಗಳು / ಸ್ನೇಹಿತ',
   trustedContactPhoneLabel: 'ಫೋನ್ ಸಂಖ್ಯೆ',
   trustedContactPhonePlaceholder: 'ಉದಾಹರಣೆ: 9876543210',
+  autoNotifyWhatsAppToggle:
+    'STOP ಎಚ್ಚರಿಕೆ ಬಂದಾಗ ಉಳಿಸಿದ ಕುಟುಂಬ ಸಂಖ್ಯೆಗಳಿಗೆ ತಾನಾಗಿಯೇ WhatsApp ಎಚ್ಚರಿಕೆ ಕಳುಹಿಸಿ',
+  autoNotifyWhatsAppHelp:
+    'ಇದಕ್ಕೆ ಸರ್ವರ್‌ನಲ್ಲಿ WhatsApp Business / Twilio WhatsApp API ಕೀ ಸೆಟ್ ಆಗಿರಬೇಕು.',
+  autoNotifySending: 'ಕುಟುಂಬದ ಸಂಪರ್ಕಗಳಿಗೆ ತಾನಾಗಿಯೇ WhatsApp ಎಚ್ಚರಿಕೆ ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ...',
+  autoNotifySent: '{count} ಕುಟುಂಬ ಸಂಪರ್ಕ(ಗಳಿಗೆ) ತಾನಾಗಿಯೇ WhatsApp ಎಚ್ಚರಿಕೆ ಕಳುಹಿಸಲಾಗಿದೆ.',
+  autoNotifyPartial:
+    '{sent} ಸಂಪರ್ಕಕ್ಕೆ ಕಳುಹಿಸಲಾಗಿದೆ, {failed} ವಿಫಲವಾಗಿದೆ. ಅಗತ್ಯವಿದ್ದರೆ ಕೆಳಗಿನ ಬಟನ್ ಒತ್ತಿರಿ.',
+  autoNotifyUnconfigured:
+    'ಸರ್ವರ್‌ನಲ್ಲಿ ಸ್ವಯಂ WhatsApp ಸೇವೆ ಇನ್ನೂ ಸಂಪರ್ಕಗೊಂಡಿಲ್ಲ. ಈಗಲೇ WhatsApp ನಲ್ಲಿ ಕಳುಹಿಸಲು ಕೆಳಗೆ ಒತ್ತಿರಿ.',
+  autoNotifyFailed:
+    'ಸ್ವಯಂ WhatsApp ಎಚ್ಚರಿಕೆ ಕಳುಹಿಸಲು ಆಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಈಗಲೇ ಕಳುಹಿಸಲು ಕೆಳಗೆ ಒತ್ತಿರಿ.',
   saveSettingsButton: 'ಉಳಿಸಿ',
   settingsSavedMessage: 'ಈ ಫೋನ್‌ನಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ.',
   resetSetupButton: 'ಮೊದಲಿನಿಂದ ಸೆಟಪ್ ಮಾಡಿ',

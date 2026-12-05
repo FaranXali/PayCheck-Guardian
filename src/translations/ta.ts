@@ -24,6 +24,18 @@ export const ta: TranslationDictionary = {
   trustedContactNamePlaceholder: 'உதாரணம்: மகன் / மகள் / நண்பர்',
   trustedContactPhoneLabel: 'தொலைபேசி எண்',
   trustedContactPhonePlaceholder: 'உதாரணம்: 9876543210',
+  autoNotifyWhatsAppToggle:
+    'STOP எச்சரிக்கை வரும்போது சேமித்த குடும்ப எண்களுக்குத் தானாக WhatsApp எச்சரிக்கை அனுப்பு',
+  autoNotifyWhatsAppHelp:
+    'இதற்கு சேவையகத்தில் WhatsApp Business / Twilio WhatsApp API விசை அமைக்கப்பட்டிருக்க வேண்டும்.',
+  autoNotifySending: 'குடும்பத் தொடர்புகளுக்குத் தானாக WhatsApp எச்சரிக்கை அனுப்பப்படுகிறது...',
+  autoNotifySent: '{count} குடும்பத் தொடர்பு(களுக்கு) தானாக WhatsApp எச்சரிக்கை அனுப்பப்பட்டது.',
+  autoNotifyPartial:
+    '{sent} தொடர்புக்கு அனுப்பப்பட்டது, {failed} தோல்வி. தேவைப்பட்டால் கீழே உள்ள பொத்தான்களைப் பயன்படுத்தவும்.',
+  autoNotifyUnconfigured:
+    'சேவையகத்தில் தானியங்கி WhatsApp சேவை இன்னும் இணைக்கப்படவில்லை. இப்போது அனுப்ப கீழே தட்டவும்.',
+  autoNotifyFailed:
+    'தானியங்கி WhatsApp எச்சரிக்கையை அனுப்ப முடியவில்லை. இப்போது அனுப்ப கீழே தட்டவும்.',
   saveSettingsButton: 'சேமி',
   settingsSavedMessage: 'இந்த மொபைலில் சேமிக்கப்பட்டது.',
   resetSetupButton: 'தொடக்கத்தில் இருந்து அமைக்கவும்',

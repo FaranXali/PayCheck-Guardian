@@ -24,6 +24,18 @@ export const hi: TranslationDictionary = {
   trustedContactNamePlaceholder: 'उदाहरण: बेटा / बेटी / मित्र',
   trustedContactPhoneLabel: 'फ़ोन नंबर',
   trustedContactPhonePlaceholder: 'उदाहरण: 9876543210',
+  autoNotifyWhatsAppToggle:
+    'STOP चेतावनी मिलने पर सेव किए गए परिवार नंबरों को अपने-आप WhatsApp अलर्ट भेजें',
+  autoNotifyWhatsAppHelp:
+    'इसके लिए सर्वर पर WhatsApp Business / Twilio WhatsApp API कुंजी सेट होना ज़रूरी है।',
+  autoNotifySending: 'परिवार के नंबरों पर अपने-आप WhatsApp अलर्ट भेजा जा रहा है...',
+  autoNotifySent: '{count} परिवार संपर्क(ओं) को अपने-आप WhatsApp अलर्ट भेज दिया गया।',
+  autoNotifyPartial:
+    '{sent} संपर्क को WhatsApp अलर्ट भेजा गया, {failed} को नहीं भेजा जा सका। नीचे दिए बटन से भेजें।',
+  autoNotifyUnconfigured:
+    'सर्वर पर ऑटो WhatsApp सेवा अभी जुड़ी नहीं है। अभी WhatsApp से भेजने के लिए नीचे दबाएँ।',
+  autoNotifyFailed:
+    'ऑटो WhatsApp अलर्ट नहीं भेजा जा सका। कृपया अभी भेजने के लिए नीचे दबाएँ।',
   saveSettingsButton: 'सेव करें',
   settingsSavedMessage: 'इस फ़ोन पर सेव हो गया।',
   resetSetupButton: 'शुरू से सेटअप करें',

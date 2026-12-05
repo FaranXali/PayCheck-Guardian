@@ -9,6 +9,10 @@ import { SharedContentPage } from './pages/SharedContentPage';
 import { VerdictPage } from './pages/VerdictPage';
 import { analyzeContextWithAi } from './services/aiContextAnalyzer';
 import {
+  sendAutoWhatsAppAlert,
+  type AutoWhatsAppResult,
+} from './services/autoWhatsAppNotify';
+import {
   loadPreferences,
   resetPreferences,
   savePreferences,
@@ -27,6 +31,12 @@ import type {
 
 type ScreenView = 'home' | 'shared' | 'verdict' | 'settings';
 
+const IDLE_NOTIFY_RESULT: AutoWhatsAppResult = {
+  status: 'idle',
+  sentCount: 0,
+  failedCount: 0,
+};
+
 export function App() {
   const [preferences, setPreferences] = useState<UserPreferences>(() => loadPreferences());
   const [view, setView] = useState<ScreenView>('home');
@@ -35,7 +45,10 @@ export function App() {
   const [assessment, setAssessment] = useState<SafetyAssessment<TranslationKey> | null>(null);
   const [aiChecking, setAiChecking] = useState(false);
   const [aiTacticKeys, setAiTacticKeys] = useState<TranslationKey[]>([]);
+  const [autoWhatsAppResult, setAutoWhatsAppResult] =
+    useState<AutoWhatsAppResult>(IDLE_NOTIFY_RESULT);
   const analysisRunIdRef = useRef(0);
+  const autoNotifiedRunIdRef = useRef(0);
 
   useEffect(() => {
     let active = true;
@@ -82,13 +95,38 @@ export function App() {
     setView('settings');
   };
 
+  const triggerAutoWhatsAppIfNeeded = (
+    runId: number,
+    targetAssessment: SafetyAssessment<TranslationKey>,
+  ) => {
+    if (
+      !preferences.autoNotifyFamilyOnStop ||
+      targetAssessment.verdict !== 'STOP' ||
+      autoNotifiedRunIdRef.current === runId
+    ) {
+      return;
+    }
+
+    autoNotifiedRunIdRef.current = runId;
+    setAutoWhatsAppResult({ status: 'sending', sentCount: 0, failedCount: 0 });
+    void sendAutoWhatsAppAlert(targetAssessment, preferences.trustedContacts).then(
+      (result) => {
+        if (analysisRunIdRef.current !== runId) return;
+        setAutoWhatsAppResult(result);
+      },
+    );
+  };
+
   const handleAnalyze = (input: AnalysisSessionInput) => {
     const runId = ++analysisRunIdRef.current;
     const deterministic = analyzePaymentInput(input.rawPayload, input.contextMessage);
     setAssessment(deterministic);
     setAiTacticKeys([]);
+    setAutoWhatsAppResult(IDLE_NOTIFY_RESULT);
     setPendingShare(null);
     setView('verdict');
+
+    triggerAutoWhatsAppIfNeeded(runId, deterministic);
 
     if (input.contextMessage.trim().length > 0) {
       setAiChecking(true);
@@ -102,14 +140,14 @@ export function App() {
               deterministic.parsed,
               input.contextMessage,
             );
-            setAssessment(
-              buildSafetyAssessment(
-                deterministic.parsed,
-                deterministicFindings,
-                input.contextMessage,
-                aiResult.verdictFloor,
-              ),
+            const merged = buildSafetyAssessment(
+              deterministic.parsed,
+              deterministicFindings,
+              input.contextMessage,
+              aiResult.verdictFloor,
             );
+            setAssessment(merged);
+            triggerAutoWhatsAppIfNeeded(runId, merged);
           }
         },
       );
@@ -131,6 +169,7 @@ export function App() {
     setPendingShare(null);
     setAiTacticKeys([]);
     setAiChecking(false);
+    setAutoWhatsAppResult(IDLE_NOTIFY_RESULT);
     setView('home');
   };
 
@@ -167,6 +206,7 @@ export function App() {
         assessment={assessment}
         secondaryLang={secondaryLang}
         trustedContacts={preferences.trustedContacts}
+        autoWhatsAppResult={autoWhatsAppResult}
         aiChecking={aiChecking}
         aiTacticKeys={aiTacticKeys}
         onCheckAnother={() => {
@@ -175,6 +215,7 @@ export function App() {
           setPendingShare(null);
           setAiTacticKeys([]);
           setAiChecking(false);
+          setAutoWhatsAppResult(IDLE_NOTIFY_RESULT);
           setView('home');
         }}
         onOpenSettings={() => openSettingsFrom('verdict')}

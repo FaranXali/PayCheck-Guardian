@@ -18,6 +18,7 @@ export interface UserPreferences {
   preferredLanguage: RegionalLanguage | null;
   onboardingComplete: boolean;
   trustedContacts: TrustedContact[];
+  autoNotifyFamilyOnStop: boolean;
 }
 
 export type VerdictLevel = 'STOP' | 'BE_CAREFUL' | 'NO_RED_FLAGS_FOUND';
