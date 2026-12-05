@@ -112,14 +112,9 @@ export function HomePage({
           />
         </section>
 
-        {/* Steps 1 & 2 right on the home screen */}
-        <form onSubmit={handleSubmit} className="space-y-7 pt-6">
-          {/* Step 1 */}
+        {/* Main actions right on the home screen */}
+        <form onSubmit={handleSubmit} className="space-y-6 pt-6">
           <section className="space-y-3">
-            <h2 className="text-lg font-bold text-[#141C18]">
-              {lookupTranslation('en', 'stepOneLabel').text}
-            </h2>
-
             <input
               ref={fileInputRef}
               id="qr-file-input"

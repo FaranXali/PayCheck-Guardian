@@ -11,7 +11,11 @@ import {
 } from 'lucide-react';
 import { AppHeader } from '../components/AppHeader';
 import { BilingualBlock } from '../components/BilingualBlock';
-import { speakBilingualWarning, stopSpeaking } from '../services/voiceWarning';
+import {
+  isSpeechSupported,
+  speakBilingualWarning,
+  stopSpeaking,
+} from '../services/voiceWarning';
 import { buildWhatsAppAlertUrl } from '../services/whatsappAlert';
 import { lookupTranslation, type TranslationKey } from '../translations';
 import type { RegionalLanguage, SafetyAssessment, VerdictLevel } from '../types/safety';
@@ -105,6 +109,8 @@ export function VerdictPage({
     payee: payeeDisplay,
     amount: amountDisplay,
   };
+
+  const speechAvailable = isSpeechSupported();
 
   const warningFindings = findings.filter(
     (f) => f.severity === 'high' || f.severity === 'caution',
@@ -209,37 +215,39 @@ export function VerdictPage({
       </section>
 
       <main className="mx-auto max-w-xl px-5 pt-6">
-        {/* Listen button */}
-        <div className="space-y-2 border-b border-[#DDD8CE] pb-6">
-          <button
-            type="button"
-            onClick={handleToggleSpeech}
-            className="flex min-h-[58px] w-full items-center justify-center gap-3 rounded-[8px] bg-[#141C18] px-5 py-3.5 text-lg font-bold text-white transition-colors hover:bg-[#24322B]"
-          >
-            {isSpeaking ? (
-              <Square className="h-5 w-5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-            ) : (
-              <Volume2 className="h-6 w-6 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-            )}
-            <span>
+        {/* Listen button (only shown when browser speech synthesis is available) */}
+        {speechAvailable && (
+          <div className="space-y-2 border-b border-[#DDD8CE] pb-6">
+            <button
+              type="button"
+              onClick={handleToggleSpeech}
+              className="flex min-h-[58px] w-full items-center justify-center gap-3 rounded-[8px] bg-[#141C18] px-5 py-3.5 text-lg font-bold text-white transition-colors hover:bg-[#24322B]"
+            >
+              {isSpeaking ? (
+                <Square className="h-5 w-5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+              ) : (
+                <Volume2 className="h-6 w-6 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+              )}
+              <span>
+                {isSpeaking
+                  ? lookupTranslation('en', 'stopListeningButton').text
+                  : lookupTranslation('en', 'listenWarningButton').text}
+              </span>
+            </button>
+
+            <p className="text-center text-sm font-medium text-[#46524B]" lang={secondaryLang}>
               {isSpeaking
-                ? lookupTranslation('en', 'stopListeningButton').text
-                : lookupTranslation('en', 'listenWarningButton').text}
-            </span>
-          </button>
-
-          <p className="text-center text-sm font-medium text-[#46524B]" lang={secondaryLang}>
-            {isSpeaking
-              ? lookupTranslation(secondaryLang, 'stopListeningButton').text
-              : lookupTranslation(secondaryLang, 'listenWarningButton').text}
-          </p>
-
-          {speechNoticeKey && (
-            <p className="text-center text-sm font-medium text-[#46524B]">
-              {lookupTranslation('en', speechNoticeKey).text}
+                ? lookupTranslation(secondaryLang, 'stopListeningButton').text
+                : lookupTranslation(secondaryLang, 'listenWarningButton').text}
             </p>
-          )}
-        </div>
+
+            {speechNoticeKey && (
+              <p className="text-center text-sm font-medium text-[#46524B]">
+                {lookupTranslation('en', speechNoticeKey).text}
+              </p>
+            )}
+          </div>
+        )}
 
         {/* Plain spoken explanation */}
         <section className="space-y-4 border-b border-[#DDD8CE] py-6">

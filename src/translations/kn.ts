@@ -30,12 +30,13 @@ export const kn: TranslationDictionary = {
   backGenericButton: 'ಹಿಂದಕ್ಕೆ',
   openSettingsLabel: 'ಭಾಷೆ ಬದಲಿಸಿ',
 
-  homeHeroTitle: 'ಪಾವತಿ ಬಗ್ಗೆ ಅನುಮಾನವಿದೆಯೇ?',
-  homeHeroBody: 'ಬನ್ನಿ ಒಟ್ಟಿಗೆ ಪರೀಕ್ಷಿಸೋಣ.',
-  stepOneLabel: '1. QR ಫೋಟೋ ಆಯ್ಕೆಮಾಡಿ ಅಥವಾ ಪಾವತಿ ಲಿಂಕ್ ಅಂಟಿಸಿ',
-  actionUploadQrTitle: 'QR ಫೋಟೋ ಆಯ್ಕೆಮಾಡಿ',
+  homeHeroTitle: 'ಪಾವತಿಸುವ ಮೊದಲು, ಪರಿಶೀಲಿಸೋಣ.',
+  homeHeroBody:
+    'ಯಾರಾದರೂ ನಿಮಗೆ QR ಕೋಡ್ ಅಥವಾ ಪಾವತಿ ಲಿಂಕ್ ಕಳುಹಿಸಿದ್ದಾರೆಯೇ? ಅದನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಲು ನಾವು ಸಹಾಯ ಮಾಡುತ್ತೇವೆ.',
+  stepOneLabel: 'ಪರಿಶೀಲಿಸುವ ವಿಧಾನ ಆಯ್ಕೆಮಾಡಿ',
+  actionUploadQrTitle: 'QR ಕೋಡ್ ಪರಿಶೀಲಿಸಿ',
   actionPasteLinkTitle: 'ಪಾವತಿ ಲಿಂಕ್ ಅಂಟಿಸಿ',
-  contextInputLabel: '2. ಅವರು ನಿಮಗೆ ಏನು ಹೇಳಿದರು? (ಐಚ್ಛಿಕ)',
+  contextInputLabel: 'ಅವರು ನಿಮಗೆ ಏನು ಹೇಳಿದರು? (ಐಚ್ಛಿಕ)',
   contextInputPlaceholder: 'ಉದಾಹರಣೆ: "ನಿಮ್ಮ ರಿಫಂಡ್ ಪಡೆಯಲು ಇದನ್ನು ಸ್ಕ್ಯಾನ್ ಮಾಡಿ"',
   analyzeButton: 'ಈಗಲೇ ಪರೀಕ್ಷಿಸಿ',
   pasteLinkLabel: 'ಪಾವತಿ ಲಿಂಕ್ ಅನ್ನು ಇಲ್ಲಿ ಅಂಟಿಸಿ',
@@ -53,12 +54,12 @@ export const kn: TranslationDictionary = {
     'ದಯವಿಟ್ಟು ನಿಮ್ಮ ಫೋನ್‌ನಿಂದ ಬೇರೆ ಫೋಟೋ ಆಯ್ಕೆಮಾಡಿ.',
 
   verdictStopTitle: 'ನಿಲ್ಲಿಸಿ (STOP)! ನಿಮ್ಮ UPI ಪಿನ್ ಹಾಕಬೇಡಿ.',
-  verdictStopSummary: 'ಇದು ಮೋಸದಂತೆ ಕಾಣುತ್ತಿದೆ.',
+  verdictStopSummary: 'ಇದು ಹಣ ಕಳುಹಿಸಲು (SEND) ಕೇಳುತ್ತಿದೆ. ನಿಮಗೆ ಹಣ ಕಳುಹಿಸುವುದಿಲ್ಲ.',
   verdictCautionTitle: 'ಜಾಗ್ರತೆ (BE CAREFUL) — ಪಾವತಿಸುವ ಮೊದಲು ಪರಿಶೀಲಿಸಿ.',
-  verdictCautionSummary: 'ಇದರಲ್ಲಿ ಸ್ವಲ್ಪ ಅನುಮಾನಾಸ್ಪದ ಅಂಶವಿದೆ.',
+  verdictCautionSummary: 'ಅನುಮೋದಿಸುವ ಮೊದಲು ಸ್ವೀಕರಿಸುವವರು ಮತ್ತು ಮೊತ್ತವನ್ನು ಎಚ್ಚರಿಕೆಯಿಂದ ಪರಿಶೀಲಿಸಿ.',
   verdictNoFlagsTitle: 'ಕೆಂಪು ಧ್ವಜಗಳು ಕಂಡುಬಂದಿಲ್ಲ (NO RED FLAGS FOUND)',
   verdictNoFlagsSummary:
-    'ಮೋಸದ ಚಿಹ್ನೆಗಳು ಕಂಡುಬಂದಿಲ್ಲ, ಆದರೂ ನೀವು ಹಣ ಕಳುಹಿಸುವವರನ್ನು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.',
+    'ತೋರಿಸಿದ ಸ್ವೀಕರಿಸುವವರಿಗೆ ಪಾವತಿ ಸೂಚನೆ ಕಂಡುಬಂದಿದೆ. ನಮ್ಮ ಪರಿಶೀಲನೆಯಲ್ಲಿ ಅನುಮಾನಾಸ್ಪದ ಚಿಹ್ನೆಗಳು ಕಂಡುಬಂದಿಲ್ಲ. ಅನುಮೋದಿಸುವ ಮೊದಲು ಸ್ವೀಕರಿಸುವವರು ಮತ್ತು ಮೊತ್ತವನ್ನು ಪರಿಶೀಲಿಸಿ.',
 
   directionPayWithAmount:
     'ಇದು ನಿಮ್ಮ ಬ್ಯಾಂಕ್‌ನಿಂದ ₹{amount} ಹಣವನ್ನು {payee} ಅವರಿಗೆ ಕಳುಹಿಸುತ್ತದೆ. ನಿಮಗೆ ಹಣ ಬರುವುದಿಲ್ಲ.',

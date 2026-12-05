@@ -30,12 +30,13 @@ export const hi: TranslationDictionary = {
   backGenericButton: 'वापस',
   openSettingsLabel: 'भाषा बदलें',
 
-  homeHeroTitle: 'किसी पेमेंट को लेकर असमंजस में हैं?',
-  homeHeroBody: 'आइए मिलकर जाँच करते हैं।',
-  stepOneLabel: '1. QR फोटो चुनें या पेमेंट लिंक पेस्ट करें',
-  actionUploadQrTitle: 'QR फोटो चुनें',
+  homeHeroTitle: 'पैसे देने से पहले, आइए जाँच करें।',
+  homeHeroBody:
+    'किसी ने आपको QR कोड या पेमेंट लिंक भेजा है? हम इसे समझने में आपकी मदद करेंगे।',
+  stepOneLabel: 'जाँचने का तरीका चुनें',
+  actionUploadQrTitle: 'QR कोड जाँचें',
   actionPasteLinkTitle: 'पेमेंट लिंक पेस्ट करें',
-  contextInputLabel: '2. सामने वाले ने आपसे क्या कहा? (वैकल्पिक)',
+  contextInputLabel: 'उन्होंने आपसे क्या कहा? (वैकल्पिक)',
   contextInputPlaceholder: 'उदाहरण: "अपना रिफंड पाने के लिए यह स्कैन करें"',
   analyzeButton: 'अभी जाँचें',
   pasteLinkLabel: 'यहाँ पेमेंट लिंक पेस्ट करें',
@@ -53,12 +54,12 @@ export const hi: TranslationDictionary = {
     'कृपया अपने फ़ोन से कोई दूसरी फोटो चुनें।',
 
   verdictStopTitle: 'रुकें (STOP)! अपना UPI पिन न डालें।',
-  verdictStopSummary: 'यह धोखाधड़ी जैसा लग रहा है।',
+  verdictStopSummary: 'यह आपसे पैसे भेजने (SEND) को कह रहा है। इससे आपको पैसे नहीं मिलेंगे।',
   verdictCautionTitle: 'सावधान (BE CAREFUL) — पैसे देने से पहले जाँच करें।',
-  verdictCautionSummary: 'इसमें कुछ असामान्य लग रहा है।',
+  verdictCautionSummary: 'मंज़ूरी देने से पहले प्राप्तकर्ता और राशि ध्यान से जाँचें।',
   verdictNoFlagsTitle: 'कोई लाल झंडी नहीं मिली (NO RED FLAGS FOUND)',
   verdictNoFlagsSummary:
-    'कोई संदिग्ध संकेत नहीं मिला, फिर भी जाँच लें कि आप किसे पैसे दे रहे हैं।',
+    'दिखाए गए प्राप्तकर्ता को पेमेंट का निर्देश मिला है। हमारी जाँच में कोई संदिग्ध संकेत नहीं दिखा। मंज़ूरी देने से पहले प्राप्तकर्ता और राशि जाँच लें।',
 
   directionPayWithAmount:
     'यह आपके बैंक से ₹{amount} {payee} को भेजता है। इससे आपको पैसे नहीं मिलेंगे।',

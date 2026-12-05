@@ -29,13 +29,14 @@ export const en = {
   backGenericButton: 'Back',
   openSettingsLabel: 'Change language',
 
-  // Simplified Home screen (Steps 1 & 2 on one screen)
-  homeHeroTitle: 'Not sure about a payment?',
-  homeHeroBody: "Let's check it together.",
-  stepOneLabel: '1. Choose QR photo or paste payment link',
-  actionUploadQrTitle: 'Choose QR photo',
-  actionPasteLinkTitle: 'Paste payment link',
-  contextInputLabel: '2. What did they tell you? (Optional)',
+  // Simplified Home screen
+  homeHeroTitle: "Before you pay, let's check.",
+  homeHeroBody:
+    "Someone sent you a QR code or payment link? We'll help you understand it.",
+  stepOneLabel: 'Choose how to check',
+  actionUploadQrTitle: 'Check a QR code',
+  actionPasteLinkTitle: 'Paste a payment link',
+  contextInputLabel: 'What did they tell you? (Optional)',
   contextInputPlaceholder: 'For example: "Scan this to get your refund"',
   analyzeButton: 'Check now',
   pasteLinkLabel: 'Paste the payment link here',
@@ -56,13 +57,13 @@ export const en = {
   // Verdicts (NEVER use "SAFE")
   verdictStopTitle: 'STOP! Do not enter your UPI PIN.',
   verdictStopSummary:
-    'This looks like a scam.',
+    'This asks you to SEND money. It does not send money to you.',
   verdictCautionTitle: 'BE CAREFUL — Check before paying.',
   verdictCautionSummary:
-    'Something looks unusual here.',
+    'Check the recipient and amount carefully before approving.',
   verdictNoFlagsTitle: 'NO RED FLAGS FOUND',
   verdictNoFlagsSummary:
-    'No scam signs were spotted, but still check who you are paying.',
+    'We found a payment instruction to the displayed recipient. No suspicious indicators were detected in our checks. Check the recipient and amount before approving.',
 
   // Payment direction & UPI PIN explanations
   directionPayWithAmount:

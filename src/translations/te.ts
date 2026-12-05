@@ -30,12 +30,13 @@ export const te: TranslationDictionary = {
   backGenericButton: 'వెనక్కి',
   openSettingsLabel: 'భాష మార్చండి',
 
-  homeHeroTitle: 'చెల్లింపుపై సందేహం ఉందా?',
-  homeHeroBody: 'రండి కలిసి తనిఖీ చేద్దాం.',
-  stepOneLabel: '1. QR ఫోటో ఎంచుకోండి లేదా చెల్లింపు లింక్ అతికించండి',
-  actionUploadQrTitle: 'QR ఫోటో ఎంచుకోండి',
+  homeHeroTitle: 'చెల్లించే ముందు, తనిఖీ చేద్దాం.',
+  homeHeroBody:
+    'ఎవరైనా మీకు QR కోడ్ లేదా చెల్లింపు లింక్ పంపారా? దాన్ని అర్థం చేసుకోవడానికి మేము సహాయం చేస్తాము.',
+  stepOneLabel: 'తనిఖీ చేసే విధానం ఎంచుకోండి',
+  actionUploadQrTitle: 'QR కోడ్ తనిఖీ చేయండి',
   actionPasteLinkTitle: 'చెల్లింపు లింక్ అతికించండి',
-  contextInputLabel: '2. వారు మీకు ఏమి చెప్పారు? (ఐచ్ఛికం)',
+  contextInputLabel: 'వారు మీకు ఏమి చెప్పారు? (ఐచ్ఛికం)',
   contextInputPlaceholder: 'ఉదాహరణ: "మీ రీఫండ్ రావడానికి దీన్ని స్కాన్ చేయండి"',
   analyzeButton: 'ఇప్పుడే తనిఖీ చేయండి',
   pasteLinkLabel: 'చెల్లింపు లింక్‌ను ఇక్కడ అతికించండి',
@@ -53,12 +54,12 @@ export const te: TranslationDictionary = {
     'దయచేసి మీ ఫోన్ నుండి వేరే ఫోటో ఎంచుకోండి.',
 
   verdictStopTitle: 'ఆగండి (STOP)! మీ UPI పిన్ వేయకండి.',
-  verdictStopSummary: 'ఇది మోసం లాగా కనిపిస్తోంది.',
+  verdictStopSummary: 'ఇది డబ్బు పంపమని (SEND) అడుగుతోంది. మీకు డబ్బు పంపదు.',
   verdictCautionTitle: 'జాగ్రత్త (BE CAREFUL) — చెల్లించే ముందు తనిఖీ చేయండి.',
-  verdictCautionSummary: 'ఇందులో ఏదో తేడాగా ఉంది.',
+  verdictCautionSummary: 'ఆమోదించే ముందు స్వీకర్త మరియు మొత్తాన్ని జాగ్రత్తగా తనిఖీ చేయండి.',
   verdictNoFlagsTitle: 'ప్రమాద సంకేతాలు కనిపించలేదు (NO RED FLAGS FOUND)',
   verdictNoFlagsSummary:
-    'మోసం సంకేతాలు కనిపించలేదు, అయినా మీరు ఎవరికి పంపిస్తున్నారో చూసుకోండి.',
+    'చూపిన స్వీకర్తకు చెల్లింపు సూచన కనిపించింది. మా తనిఖీలో అనుమానాస్పద సంకేతాలు ఏవీ కనిపించలేదు. ఆమోదించే ముందు స్వీకర్త మరియు మొత్తాన్ని తనిఖీ చేయండి.',
 
   directionPayWithAmount:
     'ఇది మీ బ్యాంక్ నుండి ₹{amount} ను {payee} కు పంపుతుంది. మీకు డబ్బు రాదు.',
