@@ -72,7 +72,7 @@ describe('Core Safety Engine', () => {
     expect(tinyResult.status).toBe('unreadable');
   });
 
-  it('flags a refund-related suspicious payment note as STOP', () => {
+  it('flags a refund claim combined with an outgoing payment instruction as STOP', () => {
     const uri =
       'upi://pay?pa=refunddesk99@ybl&pn=Customer%20Refund&am=2500&cu=INR&tn=Claim%20Refund';
     const assessment = analyzePaymentInput(
@@ -86,18 +86,55 @@ describe('Core Safety Engine', () => {
     expect(ruleIds).toContain('REFUND_OR_PRIZE_IN_PAYMENT_NOTE');
   });
 
-  it('does NOT label a legitimate merchant QR code as a scam', () => {
-    const merchantUri =
-      'upi://pay?pa=udupicafe@hdfcbank&pn=Udupi%20Tiffin%20Center&mc=5812&am=120&cu=INR&tn=Breakfast';
-    const assessment = analyzePaymentInput(merchantUri);
+  it('does NOT label an isolated refund word in a payment note or benign refund context as fraud', () => {
+    const noteOnlyUri =
+      'upi://pay?pa=amit.sharma@okicici&pn=Amit%20Sharma&am=500&cu=INR&tn=Refund';
+    const noteOnlyAssessment = analyzePaymentInput(noteOnlyUri);
+    expect(noteOnlyAssessment.verdict).toBe('NO_RED_FLAGS_FOUND');
 
-    expect(assessment.verdict).toBe('NO_RED_FLAGS_FOUND');
-    expect(assessment.findings.some((f) => f.severity === 'high')).toBe(false);
-    expect(assessment.findings.some((f) => f.severity === 'caution')).toBe(false);
-    expect(assessment.parsed.isIdentityVerified).toBe(false);
+    const benignRefundContext = analyzePaymentInput(
+      'upi://pay?pa=amit.sharma@okicici&pn=Amit%20Sharma&am=500&cu=INR&tn=Ticket%20Refund',
+      'Returning refund to my friend for cancelled train tickets.',
+    );
+    expect(benignRefundContext.verdict).toBe('NO_RED_FLAGS_FOUND');
   });
 
-  it('flags fake electricity bill / KYC urgency requests as STOP', () => {
+  it('does NOT automatically trigger STOP on legitimate electricity bill, KYC, customer-support, or ordinary merchant messages', () => {
+    const electricityUri =
+      'upi://pay?pa=bescom@icici&pn=BESCOM&mc=4900&am=1250&cu=INR&tn=Electricity%20Bill';
+    const electricityAssessment = analyzePaymentInput(
+      electricityUri,
+      'Paying my monthly electricity bill for May.',
+    );
+    expect(electricityAssessment.verdict).toBe('NO_RED_FLAGS_FOUND');
+
+    const kycUri =
+      'upi://pay?pa=bluedart@okaxis&pn=BlueDart%20Courier&am=150&cu=INR&tn=KYC%20Document%20Pickup';
+    const kycAssessment = analyzePaymentInput(
+      kycUri,
+      'Paying courier fee for bank KYC form delivery.',
+    );
+    expect(kycAssessment.verdict).toBe('NO_RED_FLAGS_FOUND');
+
+    const supportUri =
+      'upi://pay?pa=billing@okhdfcbank&pn=Acme%20Software&am=999&cu=INR&tn=Annual%20Plan';
+    const supportAssessment = analyzePaymentInput(
+      supportUri,
+      'Paying for annual customer support subscription.',
+    );
+    expect(supportAssessment.verdict).toBe('NO_RED_FLAGS_FOUND');
+
+    const merchantUri =
+      'upi://pay?pa=udupicafe@hdfcbank&pn=Udupi%20Tiffin%20Center&mc=5812&am=120&cu=INR&tn=Breakfast';
+    const merchantAssessment = analyzePaymentInput(
+      merchantUri,
+      'Paying at the counter for breakfast.',
+    );
+    expect(merchantAssessment.verdict).toBe('NO_RED_FLAGS_FOUND');
+    expect(merchantAssessment.parsed.isIdentityVerified).toBe(false);
+  });
+
+  it('flags contextual electricity/KYC threat combinations and urgency impersonation scams as STOP', () => {
     const uri =
       'upi://pay?pa=power.officer@axl&pn=Electricity%20Support&am=1450&cu=INR&tn=Bill%20Update';
     const assessment = analyzePaymentInput(
@@ -111,6 +148,23 @@ describe('Core Safety Engine', () => {
     expect(ruleIds).toContain('URGENCY_OR_IMPERSONATION_CONTEXT');
   });
 
+  it('treats unknown/unsupported UPI actions as BE CAREFUL and never describes them as ordinary outgoing payments', () => {
+    const unknownAction = analyzePaymentInput('upi://verify?pa=shop@okicici&pn=Shop&am=180&cu=INR');
+
+    expect(unknownAction.parsed.kind).toBe('upi_other');
+    expect(unknownAction.parsed.isPaymentInstruction).toBe(false);
+    expect(unknownAction.verdict).toBe('BE_CAREFUL');
+    expect(unknownAction.paymentDirectionKey).toBe('directionUnsupportedUpi');
+    expect(unknownAction.findings.some((f) => f.id === 'UNSUPPORTED_UPI_ACTION')).toBe(true);
+
+    const unknownWithScamContext = analyzePaymentInput(
+      'upi://authorize?pa=help@ybl&am=500',
+      'Scan this QR to receive your refund immediately.',
+    );
+    expect(unknownWithScamContext.verdict).toBe('STOP');
+    expect(unknownWithScamContext.paymentDirectionKey).toBe('directionUnsupportedUpi');
+  });
+
   it('flags non-UPI website links found inside QR codes as STOP', () => {
     const assessment = analyzePaymentInput('https://fake-kyc-verify.example.com/login');
     expect(assessment.verdict).toBe('STOP');
@@ -118,7 +172,7 @@ describe('Core Safety Engine', () => {
   });
 
   it('never lowers a deterministic STOP verdict when merging external floors', () => {
-    const parsed = parseUpiInput('upi://pay?pa=scam@ybl&am=500&tn=Refund%20Claim');
+    const parsed = parseUpiInput('upi://pay?pa=scam@ybl&am=500&tn=Claim%20Refund');
     const findings = evaluateDeterministicRules(parsed, 'Scan to receive refund');
     const merged = buildSafetyAssessment(parsed, findings, '', 'NO_RED_FLAGS_FOUND');
     expect(merged.verdict).toBe('STOP');

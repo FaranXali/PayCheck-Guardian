@@ -74,6 +74,8 @@ export const en = {
     'This lets money leave your bank again and again automatically. Do not enter your PIN unless you want repeat payments.',
   directionNonUpiUrl:
     'This QR opens a website, not a UPI payment. Fake websites can steal your OTP or card details.',
+  directionUnsupportedUpi:
+    'This uses an unsupported or unknown UPI action. It is not a standard outgoing payment. Do not approve it unless you know what it does.',
   directionNotPayment:
     'This is not a UPI payment link.',
   pinGoldenRuleTitle: 'Important UPI PIN rule',
@@ -129,6 +131,9 @@ export const en = {
   rulePlainTextTitle: 'This is not a normal payment link.',
   rulePlainTextDetail:
     'This text is not a standard UPI payment link. Check carefully before doing anything.',
+  ruleUnsupportedActionTitle: 'Unknown or unsupported UPI action.',
+  ruleUnsupportedActionDetail:
+    'This link uses an unfamiliar UPI command instead of a normal payment. Do not proceed unless you trust the source.',
   ruleMandateTitle: 'This asks for automatic repeat payments.',
   ruleMandateDetail:
     'If you approve this, money can be taken from your account automatically later without asking your PIN again.',

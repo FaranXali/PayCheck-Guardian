@@ -8,6 +8,13 @@ export type AiTacticId =
 
 export type AiRiskLevel = 'low' | 'medium' | 'high';
 
+export const MAX_REQUEST_BYTES = 8192;
+export const MAX_CONTEXT_LENGTH = 1000;
+export const MAX_PAYEE_NAME_LENGTH = 120;
+export const MAX_AMOUNT_LENGTH = 32;
+export const MAX_NOTE_LENGTH = 200;
+const GEMINI_TIMEOUT_MS = 4000;
+
 const ALLOWED_TACTICS = new Set<AiTacticId>([
   'refund_pretext',
   'impersonation_authority',
@@ -17,8 +24,16 @@ const ALLOWED_TACTICS = new Set<AiTacticId>([
   'fake_support_or_bill',
 ]);
 
+const ALLOWED_BODY_KEYS = new Set([
+  'contextMessage',
+  'payeeName',
+  'amount',
+  'note',
+]);
+
 interface RequestLike {
   method?: string;
+  headers?: Record<string, string | string[] | undefined>;
   body?: unknown;
 }
 
@@ -34,9 +49,144 @@ function sanitizeRisk(value: unknown): AiRiskLevel {
   return 'low';
 }
 
+function getHeader(
+  headers: Record<string, string | string[] | undefined> | undefined,
+  name: string,
+): string | undefined {
+  if (!headers) return undefined;
+  const target = name.toLowerCase();
+  for (const [key, value] of Object.entries(headers)) {
+    if (key.toLowerCase() === target) {
+      return Array.isArray(value) ? value[0] : value;
+    }
+  }
+  return undefined;
+}
+
+function byteLengthUtf8(text: string): number {
+  return new TextEncoder().encode(text).length;
+}
+
+function parseJsonBody(rawBody: unknown): {
+  ok: boolean;
+  statusCode?: number;
+  error?: string;
+  data?: Record<string, unknown>;
+} {
+  if (typeof rawBody === 'string') {
+    if (byteLengthUtf8(rawBody) > MAX_REQUEST_BYTES) {
+      return { ok: false, statusCode: 413, error: 'Request payload too large' };
+    }
+    try {
+      const parsed: unknown = JSON.parse(rawBody);
+      if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
+        return { ok: false, statusCode: 400, error: 'Request body must be a JSON object' };
+      }
+      return { ok: true, data: parsed as Record<string, unknown> };
+    } catch {
+      return { ok: false, statusCode: 400, error: 'Invalid JSON request body' };
+    }
+  }
+
+  if (typeof rawBody !== 'object' || rawBody === null || Array.isArray(rawBody)) {
+    return { ok: false, statusCode: 400, error: 'Request body must be a JSON object' };
+  }
+
+  const serializedBytes = byteLengthUtf8(JSON.stringify(rawBody));
+  if (serializedBytes > MAX_REQUEST_BYTES) {
+    return { ok: false, statusCode: 413, error: 'Request payload too large' };
+  }
+
+  return { ok: true, data: rawBody as Record<string, unknown> };
+}
+
+function validateOptionalStringField(
+  data: Record<string, unknown>,
+  field: string,
+  maxLength: number,
+): { ok: true; value: string } | { ok: false; error: string } {
+  const raw = data[field];
+  if (raw === undefined) {
+    return { ok: true, value: '' };
+  }
+  if (typeof raw !== 'string') {
+    return { ok: false, error: `${field} must be a string` };
+  }
+  if (raw.length > maxLength) {
+    return { ok: false, error: `${field} exceeds maximum length of ${maxLength}` };
+  }
+  return { ok: true, value: raw.trim() };
+}
+
 export default async function handler(req: RequestLike, res: ResponseLike) {
   if (req.method !== 'POST') {
     res.status(405).json({ error: 'Method not allowed' });
+    return;
+  }
+
+  const contentType = getHeader(req.headers, 'content-type');
+  if (contentType !== undefined && !contentType.toLowerCase().includes('application/json')) {
+    res.status(415).json({ error: 'Content-Type must be application/json' });
+    return;
+  }
+
+  const contentLengthHeader = getHeader(req.headers, 'content-length');
+  if (contentLengthHeader !== undefined) {
+    const contentLength = Number(contentLengthHeader);
+    if (!Number.isFinite(contentLength) || contentLength < 0) {
+      res.status(400).json({ error: 'Invalid Content-Length header' });
+      return;
+    }
+    if (contentLength > MAX_REQUEST_BYTES) {
+      res.status(413).json({ error: 'Request payload too large' });
+      return;
+    }
+  }
+
+  const parsedBody = parseJsonBody(req.body);
+  if (!parsedBody.ok || !parsedBody.data) {
+    res.status(parsedBody.statusCode ?? 400).json({ error: parsedBody.error });
+    return;
+  }
+
+  const data = parsedBody.data;
+  for (const key of Object.keys(data)) {
+    if (!ALLOWED_BODY_KEYS.has(key)) {
+      res.status(400).json({ error: `Unexpected field: ${key}` });
+      return;
+    }
+  }
+
+  if (typeof data.contextMessage !== 'string') {
+    res.status(400).json({ error: 'contextMessage must be a string' });
+    return;
+  }
+  if (data.contextMessage.length > MAX_CONTEXT_LENGTH) {
+    res
+      .status(400)
+      .json({ error: `contextMessage exceeds maximum length of ${MAX_CONTEXT_LENGTH}` });
+    return;
+  }
+
+  const contextMessage = data.contextMessage.trim();
+  if (!contextMessage) {
+    res.status(200).json({ status: 'skipped', tactics: [], aiRisk: 'low' });
+    return;
+  }
+
+  const payeeField = validateOptionalStringField(data, 'payeeName', MAX_PAYEE_NAME_LENGTH);
+  if (!payeeField.ok) {
+    res.status(400).json({ error: payeeField.error });
+    return;
+  }
+  const amountField = validateOptionalStringField(data, 'amount', MAX_AMOUNT_LENGTH);
+  if (!amountField.ok) {
+    res.status(400).json({ error: amountField.error });
+    return;
+  }
+  const noteField = validateOptionalStringField(data, 'note', MAX_NOTE_LENGTH);
+  if (!noteField.ok) {
+    res.status(400).json({ error: noteField.error });
     return;
   }
 
@@ -45,25 +195,6 @@ export default async function handler(req: RequestLike, res: ResponseLike) {
     res.status(503).json({ status: 'unavailable', tactics: [], aiRisk: 'low' });
     return;
   }
-
-  const body = (typeof req.body === 'object' && req.body !== null ? req.body : {}) as {
-    contextMessage?: unknown;
-    payeeName?: unknown;
-    amount?: unknown;
-    note?: unknown;
-  };
-
-  const contextMessage =
-    typeof body.contextMessage === 'string' ? body.contextMessage.trim().slice(0, 1000) : '';
-
-  if (!contextMessage) {
-    res.status(200).json({ status: 'skipped', tactics: [], aiRisk: 'low' });
-    return;
-  }
-
-  const payeeName = typeof body.payeeName === 'string' ? body.payeeName.slice(0, 120) : '';
-  const amount = typeof body.amount === 'string' ? body.amount.slice(0, 32) : '';
-  const note = typeof body.note === 'string' ? body.note.slice(0, 200) : '';
 
   const prompt = [
     'You are a UPI payment scam classifier for Indian users.',
@@ -77,10 +208,13 @@ export default async function handler(req: RequestLike, res: ResponseLike) {
     '- Use "low" if normal benign personal/shop context.',
     '',
     `Message context: ${JSON.stringify(contextMessage)}`,
-    `Payee name: ${JSON.stringify(payeeName)}`,
-    `Amount: ${JSON.stringify(amount)}`,
-    `Note: ${JSON.stringify(note)}`,
+    `Payee name: ${JSON.stringify(payeeField.value)}`,
+    `Amount: ${JSON.stringify(amountField.value)}`,
+    `Note: ${JSON.stringify(noteField.value)}`,
   ].join('\n');
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), GEMINI_TIMEOUT_MS);
 
   try {
     const response = await fetch(
@@ -88,6 +222,7 @@ export default async function handler(req: RequestLike, res: ResponseLike) {
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        signal: controller.signal,
         body: JSON.stringify({
           contents: [{ parts: [{ text: prompt }] }],
           generationConfig: {
@@ -103,17 +238,22 @@ export default async function handler(req: RequestLike, res: ResponseLike) {
       return;
     }
 
-    const data = (await response.json()) as {
+    const result = (await response.json()) as {
       candidates?: Array<{
         content?: { parts?: Array<{ text?: string }> };
       }>;
     };
 
-    const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text ?? '{}';
+    const rawText = result.candidates?.[0]?.content?.parts?.[0]?.text ?? '{}';
     const parsedJson = JSON.parse(rawText) as {
       aiRisk?: unknown;
       tactics?: unknown;
     };
+
+    if (typeof parsedJson !== 'object' || parsedJson === null || Array.isArray(parsedJson)) {
+      res.status(200).json({ status: 'unavailable', tactics: [], aiRisk: 'low' });
+      return;
+    }
 
     const tactics = Array.isArray(parsedJson.tactics)
       ? parsedJson.tactics.filter(
@@ -129,5 +269,7 @@ export default async function handler(req: RequestLike, res: ResponseLike) {
     });
   } catch {
     res.status(200).json({ status: 'unavailable', tactics: [], aiRisk: 'low' });
+  } finally {
+    clearTimeout(timeout);
   }
 }

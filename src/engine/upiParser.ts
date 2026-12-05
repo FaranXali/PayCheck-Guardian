@@ -146,8 +146,7 @@ export function parseUpiInput(rawInput: string): ParsedUpiInstruction {
     isPaymentInstruction:
       kind === 'upi_pay' ||
       kind === 'upi_mandate' ||
-      kind === 'upi_collect' ||
-      kind === 'upi_other',
+      kind === 'upi_collect',
     isIdentityVerified: false,
     pa,
     pn,

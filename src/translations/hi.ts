@@ -69,6 +69,8 @@ export const hi: TranslationDictionary = {
     'यह आपके खाते से बार-बार अपने-आप पैसे काटने की अनुमति माँगता है। यदि आप नियमित कटौती नहीं चाहते तो पिन न डालें।',
   directionNonUpiUrl:
     'यह QR वेबसाइट खोलता है, सामान्य UPI पेमेंट नहीं। नकली वेबसाइट आपका OTP या कार्ड विवरण चुरा सकती है।',
+  directionUnsupportedUpi:
+    'यह किसी अनजान या असमर्थित UPI कमांड का उपयोग करता है। यह सामान्य पेमेंट नहीं है। जब तक आप पूरी तरह निश्चित न हों, इसे मंज़ूरी न दें।',
   directionNotPayment:
     'यह UPI पेमेंट लिंक नहीं है।',
   pinGoldenRuleTitle: 'ज़रूरी UPI पिन नियम',
@@ -122,6 +124,9 @@ export const hi: TranslationDictionary = {
   rulePlainTextTitle: 'यह सामान्य पेमेंट लिंक नहीं है।',
   rulePlainTextDetail:
     'यह सामान्य UPI पेमेंट लिंक नहीं है। कुछ भी करने से पहले ध्यान से जाँचें।',
+  ruleUnsupportedActionTitle: 'अनजान या असमर्थित UPI कमांड।',
+  ruleUnsupportedActionDetail:
+    'इस लिंक में सामान्य पेमेंट के बजाय कोई अनजान UPI कमांड है। जब तक स्रोत पर भरोसा न हो, आगे न बढ़ें।',
   ruleMandateTitle: 'यह बार-बार अपने-आप पैसे कटने की अनुमति माँगता है।',
   ruleMandateDetail:
     'इसे मानने पर बाद में बिना दोबारा पिन पूछे आपके खाते से अपने-आप पैसे कट सकते हैं।',

@@ -29,6 +29,9 @@ export function deriveVerdictFromFindings(
 }
 
 function getPaymentDirectionKey(parsed: ParsedUpiInstruction): TranslationKey {
+  if (parsed.kind === 'upi_other') {
+    return 'directionUnsupportedUpi';
+  }
   if (parsed.kind === 'upi_mandate') {
     return 'directionMandate';
   }
